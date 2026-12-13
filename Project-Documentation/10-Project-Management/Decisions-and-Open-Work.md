@@ -27,7 +27,7 @@ Email sender domain/provider and actual delivery verification; admin MFA design;
 
 ## Decisions not yet made
 
-Gateway selection, payment/refund/settlement/rounding policy, annual-subscription pricing/contracts, legal/privacy/support contacts, retention, production operating budget, staffing/review ownership, service-level targets, AI provider and school-system scope.
+Gateway selection, payment/refund/settlement/rounding policy, the amount, form and terms of the funding private universities provide, legal/privacy/support contacts, retention, production operating budget, staffing/review ownership, service-level targets, AI provider and school-system scope.
 
 ## Management structure
 

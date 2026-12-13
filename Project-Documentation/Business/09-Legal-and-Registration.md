@@ -9,9 +9,10 @@ Prepared 13 December 2026.
 
 | Item                                        | Status                                                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Registered legal entity                     | None. The company is not registered.                                                                                     |
+| Registered legal entity                     | None. Confirmed by the founder: the company is not legally registered.                                                   |
 | Planned registration                        | In the founder's name alone, with no partners.                                                                           |
 | Legal form and timing                       | Not decided: whether to register now or after a university approves a pilot.                                             |
+| Registration cost                           | EGP 6,000, the legal registration line of the EGP 14,000 pilot requirement.                                              |
 | Commercial register and tax card            | Not obtained.                                                                                                            |
 | Corporate bank account                      | None.                                                                                                                    |
 | Signed university agreement or memorandum   | None. One written support request to a university president has been made.                                               |

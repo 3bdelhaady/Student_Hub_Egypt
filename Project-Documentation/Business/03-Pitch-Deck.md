@@ -195,14 +195,14 @@ dates to the later phases because they depend on decisions that have not been ma
 - Founder: product direction, role model, business rules, development leadership
 - Contributor network: 30+ students across four versions since development began about 1.5 years ago
 - Team gaps: named roles, commitment levels, advisors
-- Ask: `[NEEDS INPUT: amount, instrument, use of funds, runway]`
+- Ask: EGP 14,000 to start the MVP pilot phase: EGP 6,000 legal registration and EGP 8,000 operating costs
 
 **Speaker notes**
 
 This has been founder-led, with a volunteer student network behind it. The gap I am here to close is
-the one an accelerator can see immediately: no formal team structure and no committed funding. I have
-kept the ask off the slide until the numbers behind it are real, and I can walk through the financial
-model and its open assumptions.
+the one an accelerator can see immediately: no formal team structure and no committed funding. The
+ask is EGP 14,000: 6,000 for registering the company legally and 8,000 for the operating costs of the
+pilot. I can walk through the financial model and its open assumptions.
 
 ## Deck production notes
 

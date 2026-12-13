@@ -116,13 +116,14 @@ gap: [08-Team.md](08-Team.md).
 
 ## Funding request
 
-`[NEEDS INPUT: the amount being requested, the instrument (grant, equity, convertible), the use of
-funds split, and the runway it buys]`.
+EGP 14,000 in total, to start the MVP pilot phase: EGP 6,000 for legal company registration and
+EGP 8,000 for operating costs. `[NEEDS INPUT: the instrument (grant, equity, convertible or debt) and
+the runway the amount buys]`.
 
-One earlier request is confirmed and can be referenced: a written request to a university president
-for support totalling EGP 15,000, of which EGP 800 was budgeted for the domain. The remaining
-allocation was never agreed. That request was a university support request, not an investment round,
-and it does not set the amount sought from an accelerator.
+A written request for support was also made to a university president, with EGP 800 budgeted for the
+domain. Whether that request is this same requirement or a separate one has not been stated, so its
+amount is not repeated here and the two are not added together. That request is a university support
+request, not an investment round.
 
 ## Risks
 

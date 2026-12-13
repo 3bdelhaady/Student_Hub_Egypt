@@ -8,19 +8,22 @@ EGP. USD conversion rate `[NEEDS INPUT: rate and date to use]`.
 
 ## What is actually known
 
-| Fact                                            | Value                                     | Status                                 |
-| ----------------------------------------------- | ----------------------------------------- | -------------------------------------- |
-| Commission on balance top-ups                   | 2% (a 100 top-up credits 98)              | Confirmed                              |
-| Price for public and national universities      | Free                                      | Confirmed                              |
-| Private-university revenue model                | They fund the project, not a subscription | Confirmed                              |
-| Domain budget in the university funding request | EGP 800                                   | Confirmed                              |
-| Total of that university support request        | EGP 15,000                                | Confirmed                              |
-| Allocation of the remaining EGP 14,200          | Not agreed                                | `[NEEDS INPUT]`                        |
-| Revenue earned to date                          | None                                      | Confirmed                              |
-| Spend to date, and who paid it                  | Not recorded                              | `[NEEDS INPUT: total spend and payer]` |
+| Fact                                              | Value                                     | Status                                     |
+| ------------------------------------------------- | ----------------------------------------- | ------------------------------------------ |
+| Commission on balance top-ups                     | 2% (a 100 top-up credits 98)              | Confirmed                                  |
+| Price for public and national universities        | Free                                      | Confirmed                                  |
+| Private-university revenue model                  | They fund the project, not a subscription | Confirmed                                  |
+| Domain budget in the university funding request   | EGP 800                                   | Confirmed                                  |
+| Written support request to a university president | Made; amount not recorded here            | Relationship to the requirement not stated |
+| Funding requirement to start the MVP pilot phase  | EGP 14,000 in total                       | Confirmed                                  |
+| Legal registration line                           | EGP 6,000                                 | Confirmed                                  |
+| Operating costs line                              | EGP 8,000                                 | Confirmed                                  |
+| Revenue earned to date                            | None                                      | Confirmed                                  |
+| Spend to date, and who paid it                    | Not recorded                              | `[NEEDS INPUT: total spend and payer]`     |
 
-The EGP 15,000 figure is a support request to a university president, not an investment round. It
-should not be read as the company's funding ask.
+A written support request to a university president also exists. Whether it is this same requirement or
+a separate one has not been stated, so its amount is not repeated here and the two are not added
+together. Neither is an investment round.
 
 ## Assumption register
 
@@ -178,16 +181,19 @@ payment gateway or on a private-university funding commitment.
 
 ## Funding
 
-| Item                                          | Status          |
-| --------------------------------------------- | --------------- |
-| Amount sought from an accelerator or investor | `[NEEDS INPUT]` |
-| Instrument (grant, equity, convertible, debt) | `[NEEDS INPUT]` |
-| Use of funds, by line                         | `[NEEDS INPUT]` |
-| Runway the funding buys                       | `[NEEDS INPUT]` |
-| Existing commitments or debts                 | `[NEEDS INPUT]` |
+| Item                                          | Status                 |
+| --------------------------------------------- | ---------------------- |
+| Amount required to start the MVP pilot phase  | EGP 14,000 (confirmed) |
+| Legal registration                            | EGP 6,000 (confirmed)  |
+| Operating costs                               | EGP 8,000 (confirmed)  |
+| Instrument (grant, equity, convertible, debt) | `[NEEDS INPUT]`        |
+| Runway the funding buys                       | `[NEEDS INPUT]`        |
+| Existing commitments or debts                 | `[NEEDS INPUT]`        |
 
-What the money would buy first is clear from the open work, even without an amount: a domain and
-working email delivery, a payment gateway integration, and the cost of running one university pilot.
+The founder gave the split as EGP 6,000 for legal company registration and EGP 8,000 for operating
+costs, which adds to the stated total of EGP 14,000. Which operating costs come first is visible from
+the open work: a domain and working email delivery, a payment gateway integration, and the cost of
+running one university pilot.
 
 ## Financial controls
 

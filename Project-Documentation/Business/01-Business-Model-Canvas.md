@@ -15,7 +15,7 @@ Status of this document: structure and confirmed facts, with open inputs marked.
 | Key resources          | The platform and its permission model, Arabic UX, brand and mascot, founding team                                        |
 | Key activities         | Product development, university onboarding, pilot operation, support                                                     |
 | Key partners           | Universities and Student Affairs, a payment gateway, hosting and database providers, private-sector institutions         |
-| Cost structure         | Hosting, domain, legal registration, support, marketing (amounts not yet set)                                            |
+| Cost structure         | EGP 14,000 to start the MVP pilot phase: EGP 6,000 legal registration and EGP 8,000 operating costs                      |
 
 ## 1. Customer segments
 
@@ -109,27 +109,30 @@ directly. Whether advertising is sold directly or through an ad network is
 
 ## 8. Key partners
 
-| Partner                          | Role                                                      | Status                                        |
-| -------------------------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Universities and Student Affairs | Identity, activation, legitimacy, distribution            | Conversations only, nothing signed            |
-| External payment gateway         | Funds the student balance                                 | Not selected; Fawry was cited as an example   |
-| Hosting and database providers   | Application hosting and PostgreSQL                        | In use for the development deployment         |
-| Private-sector institutions      | Supply of store, housing, restaurant and ticket inventory | Seeded and demonstration data only            |
-| Incubators or accelerators       | Support, capital, credibility                             | `[NEEDS INPUT: applications made or planned]` |
+| Partner                          | Role                                                      | Status                                             |
+| -------------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
+| Universities and Student Affairs | Identity, activation, legitimacy, distribution            | Conversations only, nothing signed                 |
+| External payment gateway         | Funds the student balance                                 | Not selected; Fawry was cited as an example        |
+| Hosting and database providers   | Application hosting and PostgreSQL                        | In use for the development deployment              |
+| Private-sector institutions      | Supply of store, housing, restaurant and ticket inventory | Seeded and demonstration data only                 |
+| Incubators or accelerators       | Support, capital, credibility                             | None to date; no programme application is recorded |
 
 ## 9. Cost structure
 
-No cost figure has been recorded except one: the owner set an EGP 800 budget for a domain in a
-funding request to a university president. Everything else is open.
+The founder states the funding needed to start the MVP pilot phase as EGP 14,000: EGP 6,000 for legal
+company registration and EGP 8,000 for operating costs, which is the whole of it. The only separate
+figure set is EGP 800 for a domain, in the written request to a university president. Everything else
+is open.
 
-| Cost line                        | Basis                                  | Amount                                    |
-| -------------------------------- | -------------------------------------- | ----------------------------------------- |
-| Domain                           | Annual                                 | EGP 800 (confirmed budget)                |
-| Application hosting and database | Monthly, usage-based                   | `[NEEDS INPUT: current monthly spend]`    |
-| Legal registration               | One-off                                | `[NEEDS INPUT: quote]`                    |
-| Support and operations           | Monthly, once a university is live     | `[NEEDS INPUT]`                           |
-| Marketing and social content     | Monthly                                | `[NEEDS INPUT]`                           |
-| Salaries                         | No salary has been recorded for anyone | `[NEEDS INPUT: whether the team is paid]` |
+| Cost line                        | Basis                                  | Amount                                                        |
+| -------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
+| Domain                           | Annual                                 | EGP 800 budgeted in the university request; not purchased yet |
+| Application hosting and database | Monthly, usage-based                   | `[NEEDS INPUT: current monthly spend]`                        |
+| Legal registration               | One-off                                | EGP 6,000 (confirmed)                                         |
+| Pilot operating costs            | One-off, for the pilot phase           | EGP 8,000 (confirmed)                                         |
+| Support and operations           | Monthly, once a university is live     | `[NEEDS INPUT]`                                               |
+| Marketing and social content     | Monthly                                | `[NEEDS INPUT]`                                               |
+| Salaries                         | No salary has been recorded for anyone | `[NEEDS INPUT: whether the team is paid]`                     |
 
 The structure is fixed-cost light while the product is pre-revenue, because development has been
 carried out by the founder with volunteer student contributors.
