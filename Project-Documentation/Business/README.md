@@ -37,6 +37,12 @@ endorsement. The current website is a development deployment.
 | [09-Legal-and-Registration.md](09-Legal-and-Registration.md)           | What registration and legal documents a programme will ask for, and where each one stands. | IP assignments, policies                                                       |
 | [10-Previous-Programs.md](10-Previous-Programs.md)                     | Confirms that no prior incubation, acceleration or grant record exists.                    | Nothing; the answer is confirmed                                               |
 
+## Print versions
+
+[`pdf/`](pdf/) holds a print-ready A4 PDF of every document in this folder, using the same base
+names as the markdown files. The markdown files are the source; the PDFs are generated from them
+and are the copies to send to a programme.
+
 ## Source policy
 
 Business claims come from three places: the owner's recorded statements, the repository, and cited
