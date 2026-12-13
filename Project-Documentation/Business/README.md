@@ -43,6 +43,12 @@ endorsement. The current website is a development deployment.
 names as the markdown files. The markdown files are the source; the PDFs are generated from them
 and are the copies to send to a programme.
 
+## Presentation
+
+[`Student-Hub-Egypt-Pitch-Deck.pptx`](Student-Hub-Egypt-Pitch-Deck.pptx) is the editable deck and
+[`Student-Hub-Egypt-Pitch-Deck.pdf`](Student-Hub-Egypt-Pitch-Deck.pdf) the copy to send. Both are
+the presentation version of [03-Pitch-Deck.md](03-Pitch-Deck.md), which stays the source.
+
 ## Source policy
 
 Business claims come from three places: the owner's recorded statements, the repository, and cited
