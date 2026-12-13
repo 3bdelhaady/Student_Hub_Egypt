@@ -10,7 +10,7 @@ Last updated 13 December 2026.
 
 **On the slide**
 
-- Student Hub Egypt, مركز طلاب مصر
+- Student Hub Egypt
 - The ERP for student institutions
 - Gumball mascot, one line: "One account for academic life, student life and campus services"
 - No contact details on the slide deck

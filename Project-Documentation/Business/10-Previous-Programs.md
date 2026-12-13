@@ -10,7 +10,7 @@ confirmed this directly: no programme has been attended, no application to one h
 and no grant, prize or in-kind support has been received.
 
 One related application is known and is not an incubation programme: last year the team applied to
-become a university student activity (نشاط طلابي), which was the route used to recruit volunteer
+become a university student activity, which was the route used to recruit volunteer
 contributors. `[NEEDS INPUT: which university, the date, the outcome, and any conditions attached]`.
 
 ## What a programme will ask for

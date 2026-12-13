@@ -1,6 +1,6 @@
 # Removable owner-review demos
 
-`review-demo-v1-*` entries and `review-demo-store` / `review-demo-services` are fictional review content, isolated from existing providers. All cards use the `ديمو:` prefix and a persistent `demo` flag. Existing real accounts and grants are untouched. No fake certificates are created.
+`review-demo-v1-*` entries and `review-demo-store` / `review-demo-services` are fictional review content, isolated from existing providers. All cards use the `Demo:` prefix and a persistent `demo` flag. Existing real accounts and grants are untouched. No fake certificates are created.
 
 Eight visible database-backed cards cover product, housing, restaurant, concert ticket, trip ticket, team, volunteer and poll. The ninth historical training card is archived and unpublished. The existing Student Link page-only demo array remains separate. Store transactions are private manual requests, not payments, shipments, issued tickets or external reservations. Team/volunteer acceptance does not create external memberships. Polls persist votes and show aggregates, not individual voter lists.
 
@@ -12,7 +12,7 @@ Create a separate new account via admin, assigned only to `review-demo-store`, d
 
 ## Review
 
-1. As a student, open each `/store?kind=product|housing|restaurant|ticket`, test both `ticketType=concert` and `ticketType=trip` under tickets, find the `ديمو:` card, open it and submit a manual request with fake text. Confirm it appears in `/requests`.
+1. As a student, open each `/store?kind=product|housing|restaurant|ticket`, test both `ticketType=concert` and `ticketType=trip` under tickets, find the `Demo:` card, open it and submit a manual request with fake text. Confirm it appears in `/requests`.
 2. In a different browser profile, sign in as the separate store test agent. `/manage` shows exactly four store sections. Open the request, reply and accept/complete it. Student sees status, reply and notification.
 3. Student core services: `/services?kind=team`, open the demo and request joining; `/services?kind=volunteer`, select the demo and a division, submit; `/services?kind=poll`, select the demo and vote, reload to see the saved choice. Admin manages these separate service demos. The store agent must not access them.
 4. Certificates remain empty until an authorized real record is manually added or imported. Do not fabricate accreditation or student credentials.

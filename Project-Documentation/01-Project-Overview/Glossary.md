@@ -3,7 +3,7 @@
 | Term                     | Meaning in this project                                                                                     |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | Student Hub Egypt        | Startup operating the platform.                                                                             |
-| Student Center           | English rendering of مركز الطلاب used for the card/balance and platform services.                           |
+| Student Center           | English rendering of the platform name, used for the card/balance and platform services.                    |
 | Student Center balance   | Intended electronic balance used for in-platform payment; currently zero and not top-up enabled.            |
 | External payment gateway | External way to fund that balance; no specific provider selected.                                           |
 | Institution              | University-linked or private-sector entity with its own active state.                                       |

@@ -11,7 +11,7 @@ The contact section of the public landing page accepts a message from a visitor 
 ## Where it lands
 
 - Table `guest_messages`, created by migration `0056_guest_messages.sql`: `id`, `name`, `email`, `subject`, `body`, `status` (`new`, `read`, `archived`), `ip_hash`, `created_at`, with indexes on `created_at`, `(email, created_at)` and `(ip_hash, created_at)`.
-- Admin console, "رسائل الزوار" (`/manage/guest-messages`), platform admin only. Newest first, at most 200 rows per view, with a total and an unread count. Each row can be marked read, archived, or returned to new. The address is a `mailto:` link, and the team replies from its own mailbox.
+- Admin console, the guest messages page (`/manage/guest-messages`), platform admin only. Newest first, at most 200 rows per view, with a total and an unread count. Each row can be marked read, archived, or returned to new. The address is a `mailto:` link, and the team replies from its own mailbox.
 
 ## Abuse limits
 

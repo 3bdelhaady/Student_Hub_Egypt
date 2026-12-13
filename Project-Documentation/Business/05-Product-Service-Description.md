@@ -9,7 +9,7 @@ Last updated 13 December 2026. Release described: 0.3.0 development deployment.
 
 ## Product definition
 
-Student Hub Egypt (مركز طلاب مصر) is a multi-tenant, role-based platform for managing student
+Student Hub Egypt is a multi-tenant, role-based platform for managing student
 institutions: faculty student unions, student activities, Student Affairs offices and the
 private-sector institutions that sell to students. One deployment serves many universities and
 faculties as tenants, and every record, permission and query is scoped to an institution.
@@ -48,30 +48,30 @@ publish level and validated on the server for every protected action.
 
 ## Module inventory
 
-| Module                              | What it does                                                                                                      | Status                         |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Identity and sessions               | Email/password accounts, hashed passwords, bounded sessions, server-resolved actor                                | Built                          |
-| Catalog and membership              | Universities, faculties, institutions and governorates; one membership per user; controlled scope selection       | Built                          |
-| Activation                          | Manual, scoped approval; CSV import and an authenticated API for university integrations                          | Built                          |
-| Academic workspace                  | Courses and resources, saved courses, personal learning progress                                                  | Built                          |
-| Academic teams                      | Coordinator enables a course with capacity and approval rule; teams get A/B/C symbols; join requests; CSV roster  | Built                          |
-| Volunteering                        | Faculty union plus university activities, year-round, with accepted-volunteer CSV export                          | Built                          |
-| Certificates                        | Records, manual add, CSV import, verification, Student Affairs approval for changes                               | Built                          |
-| Polls                               | Faculty or university audience, up to five options                                                                | Built                          |
-| Student opportunities (رابط الطلاب) | Jobs, training and grants with an application path and applicant export                                           | Built                          |
-| Store                               | Academic store items with images, cart and request flow                                                           | Built                          |
-| Housing                             | Listings with facilities and location details                                                                     | Built                          |
-| Restaurants and cafés               | Institution profile, hours, logo and cover, menu editor; profile managed by the administrator                     | Built                          |
-| Event and trip tickets              | Event type plus multiple ticket types with their own price and description                                        | Built                          |
-| Requests and status                 | Under review, in progress, accepted or completed, applied consistently per domain                                 | Built                          |
-| Student card                        | Balance, transactions and subscriptions shown honestly; balance zero, top-up disabled                             | Built, disabled                |
-| Electronic payments                 | Charging the balance at checkout                                                                                  | Planned, no gateway            |
-| Support inbox                       | Student chooses technical support or their faculty Student Affairs                                                | Built                          |
-| Social-channel management           | Coordinator drafts posts for Facebook, Instagram, LinkedIn, YouTube; Student Affairs approves, edits or schedules | Built, publishing inactive     |
-| Administration                      | Institutions, agents, students, organisations, audit records, bounded whole-database search                       | Built                          |
-| Email verification and recovery     | Implemented flows, hidden behind a configuration flag                                                             | Built, disabled                |
-| Fitness Club account bridge         | Consent-based handoff to a separate app                                                                           | Built, not verified end to end |
-| Gumball AI assistant                | Named future assistant inside the site                                                                            | Planned                        |
+| Module                               | What it does                                                                                                      | Status                         |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Identity and sessions                | Email/password accounts, hashed passwords, bounded sessions, server-resolved actor                                | Built                          |
+| Catalog and membership               | Universities, faculties, institutions and governorates; one membership per user; controlled scope selection       | Built                          |
+| Activation                           | Manual, scoped approval; CSV import and an authenticated API for university integrations                          | Built                          |
+| Academic workspace                   | Courses and resources, saved courses, personal learning progress                                                  | Built                          |
+| Academic teams                       | Coordinator enables a course with capacity and approval rule; teams get A/B/C symbols; join requests; CSV roster  | Built                          |
+| Volunteering                         | Faculty union plus university activities, year-round, with accepted-volunteer CSV export                          | Built                          |
+| Certificates                         | Records, manual add, CSV import, verification, Student Affairs approval for changes                               | Built                          |
+| Polls                                | Faculty or university audience, up to five options                                                                | Built                          |
+| Student opportunities (Student Link) | Jobs, training and grants with an application path and applicant export                                           | Built                          |
+| Store                                | Academic store items with images, cart and request flow                                                           | Built                          |
+| Housing                              | Listings with facilities and location details                                                                     | Built                          |
+| Restaurants and cafés                | Institution profile, hours, logo and cover, menu editor; profile managed by the administrator                     | Built                          |
+| Event and trip tickets               | Event type plus multiple ticket types with their own price and description                                        | Built                          |
+| Requests and status                  | Under review, in progress, accepted or completed, applied consistently per domain                                 | Built                          |
+| Student card                         | Balance, transactions and subscriptions shown honestly; balance zero, top-up disabled                             | Built, disabled                |
+| Electronic payments                  | Charging the balance at checkout                                                                                  | Planned, no gateway            |
+| Support inbox                        | Student chooses technical support or their faculty Student Affairs                                                | Built                          |
+| Social-channel management            | Coordinator drafts posts for Facebook, Instagram, LinkedIn, YouTube; Student Affairs approves, edits or schedules | Built, publishing inactive     |
+| Administration                       | Institutions, agents, students, organisations, audit records, bounded whole-database search                       | Built                          |
+| Email verification and recovery      | Implemented flows, hidden behind a configuration flag                                                             | Built, disabled                |
+| Fitness Club account bridge          | Consent-based handoff to a separate app                                                                           | Built, not verified end to end |
+| Gumball AI assistant                 | Named future assistant inside the site                                                                            | Planned                        |
 
 ## How the main flows work
 

@@ -115,15 +115,15 @@ Moved navigation only for student-affairs agent mode from the top bar into a rig
 ## 2026-11-23 admin inbox console consistency
 
 - Extracted the existing platform-admin header/navigation frame and reused it for /manage/support when viewed by platform admin. Inbox retains its scoped query, recipient privacy, search, status filtering and request links.
-- Renamed the admin inbox heading, document title and navigation to صندوق الواردات. Matching management entry renamed too; affairs/unit access remains unchanged.
+- Renamed the admin inbox heading, document title and navigation to the inbox label. Matching management entry renamed too; affairs/unit access remains unchanged.
 - Inbox metrics name messages/follow-up/completed rather than account activation. Added desktop/mobile light/dark accessibility and overflow coverage, plus same-console navigation checks. Inspected actual desktop and mobile renders. Private support routing and admin isolation regressions pass.
 
 ## 2026-11-23 union/activity sidebar alignment
 
 - Union/activity agent mode now uses the same side-panel shell as student affairs, without the top bar. Navigation retains those agents' own service/request links, optional academic grant link, inbox, settings and support. No student activation or officer-permission powers added.
-- Renamed remaining رسائل الجهة navigation text to صندوق الواردات.
+- Renamed the remaining organisation-messages navigation text to the inbox label.
 - Union desktop/mobile light/dark inbox accessibility, overflow and agent-landing checks pass. Existing affairs sidebar and dual-role account switching tests pass. Actual inbox and dashboard screenshots inspected. Build/typecheck pass.
-- Follow-up: merged duplicate union/activity sidebar destinations لوحتي and الخدمات والطلبات into one لوحة التحكم link to /manage. Added exact-label/count assertions; desktop/mobile test and build/typecheck pass.
+- Follow-up: merged duplicate union/activity sidebar destinations (my dashboard, and services and requests) into one dashboard link to /manage. Added exact-label/count assertions; desktop/mobile test and build/typecheck pass.
 
 ## 2026-11-23 six section workflows and certificate review
 

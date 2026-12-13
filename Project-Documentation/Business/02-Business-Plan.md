@@ -1,6 +1,6 @@
 # Business plan
 
-Student Hub Egypt (مركز طلاب مصر). Short form: this document plus the
+Student Hub Egypt. Short form: this document plus the
 [Business Model Canvas](01-Business-Model-Canvas.md). Last updated 13 December 2026.
 
 ## Summary
@@ -95,7 +95,7 @@ volume and every open assumption are in [07-Financial-Model.md](07-Financial-Mod
 
 Development began about 1.5 years ago and has gone through four versions. More than 30 students have
 contributed to it at some point, and last year the team applied to become a university student
-activity (نشاط طلابي) in order to recruit volunteers. The current release is version 0.3.0, a
+activity in order to recruit volunteers. The current release is version 0.3.0, a
 development deployment with demonstration data, no real payments, no enabled email delivery and no
 real users. What is built and what is disabled is listed per module in the product description.
 

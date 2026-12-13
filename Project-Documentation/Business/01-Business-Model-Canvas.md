@@ -21,8 +21,7 @@ Status of this document: structure and confirmed facts, with open inputs marked.
 
 **Students at public and national universities (primary users).** Free to use. They register with
 a university and faculty, wait for activation, then use academic resources, teams, volunteering,
-opportunities, services and their student card. Confirmed: the platform is free for public (حكومي)
-and national (أهلي) universities.
+opportunities, services and their student card. Confirmed: the platform is free for public and national universities.
 
 **Faculty student unions and student activities (Coordinator users).** A Coordinator is not a
 separate account type: it is an existing student account that Student Affairs grants extra

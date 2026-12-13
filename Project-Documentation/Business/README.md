@@ -58,7 +58,7 @@ document says so instead of guessing. Contact details are deliberately excluded 
 
 ## The product in one paragraph
 
-Student Hub Egypt (مركز طلاب مصر) is an Arabic-first, multi-tenant management platform for student
+Student Hub Egypt is a multi-tenant management platform for student
 institutions: faculty student unions, student activities, Student Affairs offices and the
 private-sector providers that sell to students. It handles membership and roles, academic
 workspaces and study teams, volunteering, certificates, polls, student opportunities, a store,
