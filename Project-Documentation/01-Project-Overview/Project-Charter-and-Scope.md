@@ -8,11 +8,11 @@ The intended first university scope is Qena and Luxor, beginning academic year 2
 
 ## Business model, owner decisions
 
-| Revenue channel                | Intended model                                                                         | Present implementation                                                  |
-| ------------------------------ | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Student Center balance top-ups | 2% commission: paying 100 credits 98 to the balance                                    | Planned; top-ups and electronic purchases are disabled.                 |
-| Social-channel advertising     | Ordinary advertising on YouTube, Facebook and LinkedIn channels managed by Student Hub | Business model; no automated advertising-provider integration claimed.  |
-| Private-university support     | Annual subscription                                                                    | Commercial model; pricing, billing terms and contracts not yet decided. |
+| Revenue channel                | Intended model                                                                         | Present implementation                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Student Center balance top-ups | 2% commission: paying 100 credits 98 to the balance                                    | Planned; top-ups and electronic purchases are disabled.                |
+| Social-channel advertising     | Ordinary advertising on YouTube, Facebook and LinkedIn channels managed by Student Hub | Business model; no automated advertising-provider integration claimed. |
+| Private-university support     | Private universities fund the project; it is not a subscription product                | Commercial model; amount, form and terms not yet decided.              |
 
 The in-platform payment method is the electronic Student Center card balance. To top up, a student uses an external payment gateway. Fawry was an example, not an exclusive or selected provider. Specific gateway, settlement, tax, refund, reconciliation, chargeback and fee-rounding rules are not yet decided. Do not implement them from this description alone.
 

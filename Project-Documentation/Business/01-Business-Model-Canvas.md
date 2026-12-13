@@ -11,7 +11,7 @@ Status of this document: structure and confirmed facts, with open inputs marked.
 | Value propositions     | One role-based system for student life instead of scattered groups, spreadsheets and paper                               |
 | Channels               | Web application, university relationships, official social channels                                                      |
 | Customer relationships | University-led onboarding, scoped activation, in-platform support                                                        |
-| Revenue streams        | 2% commission on balance top-ups; advertising on Student Hub channels; private-university subscription                   |
+| Revenue streams        | 2% commission on balance top-ups; advertising on Student Hub channels; funding from private universities                 |
 | Key resources          | The platform and its permission model, Arabic UX, brand and mascot, founding team                                        |
 | Key activities         | Product development, university onboarding, pilot operation, support                                                     |
 | Key partners           | Universities and Student Affairs, a payment gateway, hosting and database providers, private-sector institutions         |
@@ -38,8 +38,7 @@ posts. They are the operational buyer inside a university.
 event and trip organisers. They publish listings in their assigned sections and receive student
 requests. Confirmed as the private-sector agent role.
 
-**Private universities (paying institutional customers).** Revenue model: annual subscription.
-Pricing and contract terms are not decided.
+**Private universities (funding partners).** They fund the project rather than buy a subscription. The amount, form and terms of that funding are not decided.
 
 **Future segment, stated by the owner:** private schools, by running their system. Direction only.
 
@@ -77,15 +76,15 @@ numbers for each channel]`.
 
 ## 5. Revenue streams
 
-| Stream                          | Rule                                                                            | Status                                    |
-| ------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------- |
-| Balance top-up commission       | 2% of each top-up: a student who tops up 100 receives 98 in balance             | Planned; top-ups are disabled today       |
-| Social-channel advertising      | Ordinary advertising on the Student Hub YouTube, Facebook and LinkedIn channels | Revenue model; no rate card yet           |
-| Private-university subscription | Annual subscription per private university                                      | Model agreed; price and terms not decided |
+| Stream                            | Rule                                                                            | Status                                                        |
+| --------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Balance top-up commission         | 2% of each top-up: a student who tops up 100 receives 98 in balance             | Planned; top-ups are disabled today                           |
+| Social-channel advertising        | Ordinary advertising on the Student Hub YouTube, Facebook and LinkedIn channels | Revenue model; no rate card yet                               |
+| Funding from private universities | Private universities fund the project; it is not a subscription product         | Model stated by the owner; amount, form and terms not decided |
 
 Public and national universities are free. This means the institution is a distribution channel and
-the transaction commission is the volume engine, while private universities are the direct
-subscription line. Whether advertising is sold directly or through an ad network is
+the transaction commission is the volume engine, while private universities fund the project
+directly. Whether advertising is sold directly or through an ad network is
 `[NEEDS INPUT: sales route and rate card]`.
 
 ## 6. Key resources

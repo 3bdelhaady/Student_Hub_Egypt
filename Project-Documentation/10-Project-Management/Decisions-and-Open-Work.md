@@ -13,7 +13,7 @@ This is a lightweight project-management index, not an invented sprint plan. No 
 | Balance pays for Fitness Club and ticket/store/housing/restaurant services | Intended payment model.                                                        |
 | External top-up gateway can be used; Fawry was an example                  | Specific provider not yet decided.                                             |
 | Social ads on YouTube/Facebook/LinkedIn managed by Student Hub             | Revenue model; no provider integration claim.                                  |
-| Private universities contribute by annual subscription                     | Prices/contracts not yet decided.                                              |
+| Private universities fund the project, not a subscription                  | Amount, form and terms not yet decided.                                        |
 | Qena/Luxor starting academic year 2027/28                                  | Launch intent, not partnership evidence.                                       |
 | Gumball mascot and future AI-helper name                                   | AI integration future only.                                                    |
 | Expand toward SaaS and private-school systems                              | Keep future plan high-level.                                                   |

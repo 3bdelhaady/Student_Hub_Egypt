@@ -24,18 +24,18 @@ endorsement. The current website is a development deployment.
 
 ## Documents
 
-| File                                                                   | Purpose                                                                                    | Input still needed                                               |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [01-Business-Model-Canvas.md](01-Business-Model-Canvas.md)             | The nine-block canvas: who we serve, what we offer, how money moves.                       | Cost lines, partnership status, pricing for private universities |
-| [02-Business-Plan.md](02-Business-Plan.md)                             | Short plan: problem, solution, market, model, stage, roadmap, funding ask.                 | Funding ask and use of funds                                     |
-| [03-Pitch-Deck.md](03-Pitch-Deck.md)                                   | Twelve-slide company presentation with speaker notes.                                      | Traction metrics, team slide detail, ask                         |
-| [04-Value-Proposition.md](04-Value-Proposition.md)                     | Value proposition per customer segment, with the evidence behind each claim.               | Customer interviews or pilot feedback                            |
-| [05-Product-Service-Description.md](05-Product-Service-Description.md) | What the product is, module by module, with honest status labels.                          | Nothing blocking; commercial terms for services are open         |
-| [06-Market-Research.md](06-Market-Research.md)                         | Market size, growth, digital readiness and competitive landscape, with sources.            | Pilot-university student counts, local competitor scan           |
-| [07-Financial-Model.md](07-Financial-Model.md)                         | Revenue formulas, cost structure, break-even and a fill-in model.                          | Every monetary input except the domain budget                    |
-| [08-Team.md](08-Team.md)                                               | Founder, contributors and the roles still unfilled.                                        | Full roster, roles, commitment levels                            |
-| [09-Legal-and-Registration.md](09-Legal-and-Registration.md)           | What registration and legal documents a programme will ask for, and where each one stands. | Registration status, IP assignments, policies                    |
-| [10-Previous-Programs.md](10-Previous-Programs.md)                     | Placeholder for prior incubation, acceleration or grant records.                           | Whether any prior programme exists                               |
+| File                                                                   | Purpose                                                                                    | Input still needed                                                            |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| [01-Business-Model-Canvas.md](01-Business-Model-Canvas.md)             | The nine-block canvas: who we serve, what we offer, how money moves.                       | Cost lines, partnership status, amount and form of private-university funding |
+| [02-Business-Plan.md](02-Business-Plan.md)                             | Short plan: problem, solution, market, model, stage, roadmap, funding ask.                 | Funding ask and use of funds                                                  |
+| [03-Pitch-Deck.md](03-Pitch-Deck.md)                                   | Twelve-slide company presentation with speaker notes.                                      | Traction metrics, team slide detail, ask                                      |
+| [04-Value-Proposition.md](04-Value-Proposition.md)                     | Value proposition per customer segment, with the evidence behind each claim.               | Customer interviews or pilot feedback                                         |
+| [05-Product-Service-Description.md](05-Product-Service-Description.md) | What the product is, module by module, with honest status labels.                          | Nothing blocking; commercial terms for services are open                      |
+| [06-Market-Research.md](06-Market-Research.md)                         | Market size, growth, digital readiness and competitive landscape, with sources.            | Pilot-university student counts, local competitor scan                        |
+| [07-Financial-Model.md](07-Financial-Model.md)                         | Revenue formulas, cost structure, break-even and a fill-in model.                          | Every monetary input except the domain budget                                 |
+| [08-Team.md](08-Team.md)                                               | Founder, contributors and the roles still unfilled.                                        | Full roster, roles, commitment levels                                         |
+| [09-Legal-and-Registration.md](09-Legal-and-Registration.md)           | What registration and legal documents a programme will ask for, and where each one stands. | Registration status, IP assignments, policies                                 |
+| [10-Previous-Programs.md](10-Previous-Programs.md)                     | Placeholder for prior incubation, acceleration or grant records.                           | Whether any prior programme exists                                            |
 
 ## Source policy
 

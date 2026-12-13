@@ -77,17 +77,18 @@ since 2020 are located. Figures, method and sources are in
 
 ## Business model
 
-Three revenue lines, in the order they are expected to matter:
+Three revenue lines, in the order the owner set them out:
 
 1. **2% commission on balance top-ups.** A student who tops up 100 receives 98 in balance. The
    balance pays for services inside the platform. Top-up goes through an external gateway; the
    gateway is not chosen.
 2. **Advertising on Student Hub's own channels** on YouTube, Facebook and LinkedIn, which the
    company manages.
-3. **Annual subscription for private universities.** Public and national universities are free.
+3. **Funding from private universities.** Public and national universities are free, and private
+   universities fund the project. The amount, form and terms are not decided.
 
 The model is transaction-led: the free public-university base creates the top-up volume that the
-commission is charged on, while private universities are sold directly. Unit economics, break-even
+commission is charged on, while private universities fund the project directly. Unit economics, break-even
 volume and every open assumption are in [07-Financial-Model.md](07-Financial-Model.md).
 
 ## Where the company is now

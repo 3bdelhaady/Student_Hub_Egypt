@@ -129,14 +129,14 @@ institutions than estimate them.
 - Free for public and national universities
 - 2% commission on student balance top-ups: 100 paid, 98 credited
 - Advertising on Student Hub's YouTube, Facebook and LinkedIn channels
-- Annual subscription for private universities
+- Private universities fund the project; it is not a subscription
 - Payments via an external gateway, not yet selected
 
 **Speaker notes**
 
 The free public base is the distribution engine, and the commission is charged on money that
-students already spend on campus. Private universities are sold a subscription because they buy
-systems, not just access. All three lines are modelled with open assumptions in the financial plan,
+students already spend on campus. Private universities fund the project. The amount and the form of that funding are still
+open, so I am not presenting it as recurring revenue. All three lines are modelled with open assumptions in the financial plan,
 including what the gateway takes, which I do not know yet.
 
 ## Slide 9: Go to market

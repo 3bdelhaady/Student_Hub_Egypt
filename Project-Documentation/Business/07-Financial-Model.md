@@ -8,16 +8,16 @@ EGP. USD conversion rate `[NEEDS INPUT: rate and date to use]`.
 
 ## What is actually known
 
-| Fact                                            | Value                        | Status                                 |
-| ----------------------------------------------- | ---------------------------- | -------------------------------------- |
-| Commission on balance top-ups                   | 2% (a 100 top-up credits 98) | Confirmed                              |
-| Price for public and national universities      | Free                         | Confirmed                              |
-| Private-university revenue model                | Annual subscription          | Confirmed                              |
-| Domain budget in the university funding request | EGP 800                      | Confirmed                              |
-| Total of that university support request        | EGP 15,000                   | Confirmed                              |
-| Allocation of the remaining EGP 14,200          | Not agreed                   | `[NEEDS INPUT]`                        |
-| Revenue earned to date                          | None                         | Confirmed                              |
-| Spend to date, and who paid it                  | Not recorded                 | `[NEEDS INPUT: total spend and payer]` |
+| Fact                                            | Value                                     | Status                                 |
+| ----------------------------------------------- | ----------------------------------------- | -------------------------------------- |
+| Commission on balance top-ups                   | 2% (a 100 top-up credits 98)              | Confirmed                              |
+| Price for public and national universities      | Free                                      | Confirmed                              |
+| Private-university revenue model                | They fund the project, not a subscription | Confirmed                              |
+| Domain budget in the university funding request | EGP 800                                   | Confirmed                              |
+| Total of that university support request        | EGP 15,000                                | Confirmed                              |
+| Allocation of the remaining EGP 14,200          | Not agreed                                | `[NEEDS INPUT]`                        |
+| Revenue earned to date                          | None                                      | Confirmed                              |
+| Spend to date, and who paid it                  | Not recorded                              | `[NEEDS INPUT: total spend and payer]` |
 
 The EGP 15,000 figure is a support request to a university president, not an investment round. It
 should not be read as the company's funding ask.
@@ -26,22 +26,22 @@ should not be read as the company's funding ask.
 
 Every row is an input the model needs. None is estimated here.
 
-| ID  | Assumption                                                          | Value           | Notes                                              |
-| --- | ------------------------------------------------------------------- | --------------- | -------------------------------------------------- |
-| A1  | Students activated per faculty in the first live term               | `[NEEDS INPUT]` | Drives every revenue line                          |
-| A2  | Share of activated students who top up in a month                   | `[NEEDS INPUT]` | Wallet adoption, not activation, is the real limit |
-| A3  | Average top-up value per student per month (EGP)                    | `[NEEDS INPUT]` |                                                    |
-| A4  | Top-ups per student per month                                       | `[NEEDS INPUT]` |                                                    |
-| A5  | Gateway fee, fixed and percentage, per top-up                       | `[NEEDS INPUT]` | Deducted before commission is kept                 |
-| A6  | Failed and refunded top-up rate                                     | `[NEEDS INPUT]` |                                                    |
-| A7  | Private universities subscribed, and annual price per university    | `[NEEDS INPUT]` | Model agreed, price not set                        |
-| A8  | Advertising rate per placement per month, and placements sold       | `[NEEDS INPUT]` |                                                    |
-| A9  | Monthly hosting and database cost at pilot scale                    | `[NEEDS INPUT]` |                                                    |
-| A10 | Support cost per active faculty per month                           | `[NEEDS INPUT]` |                                                    |
-| A11 | Legal registration cost                                             | `[NEEDS INPUT]` |                                                    |
-| A12 | Marketing and content cost per month                                | `[NEEDS INPUT]` |                                                    |
-| A13 | Salaries or stipends, if any                                        | `[NEEDS INPUT]` | No salary has been recorded                        |
-| A14 | Payment cycle: when the gateway settles and when providers are paid | `[NEEDS INPUT]` | Working-capital risk                               |
+| ID  | Assumption                                                                    | Value           | Notes                                              |
+| --- | ----------------------------------------------------------------------------- | --------------- | -------------------------------------------------- |
+| A1  | Students activated per faculty in the first live term                         | `[NEEDS INPUT]` | Drives every revenue line                          |
+| A2  | Share of activated students who top up in a month                             | `[NEEDS INPUT]` | Wallet adoption, not activation, is the real limit |
+| A3  | Average top-up value per student per month (EGP)                              | `[NEEDS INPUT]` |                                                    |
+| A4  | Top-ups per student per month                                                 | `[NEEDS INPUT]` |                                                    |
+| A5  | Gateway fee, fixed and percentage, per top-up                                 | `[NEEDS INPUT]` | Deducted before commission is kept                 |
+| A6  | Failed and refunded top-up rate                                               | `[NEEDS INPUT]` |                                                    |
+| A7  | Private universities funding the project, and the amount of each contribution | `[NEEDS INPUT]` | Funding model agreed; amount and form not set      |
+| A8  | Advertising rate per placement per month, and placements sold                 | `[NEEDS INPUT]` |                                                    |
+| A9  | Monthly hosting and database cost at pilot scale                              | `[NEEDS INPUT]` |                                                    |
+| A10 | Support cost per active faculty per month                                     | `[NEEDS INPUT]` |                                                    |
+| A11 | Legal registration cost                                                       | `[NEEDS INPUT]` |                                                    |
+| A12 | Marketing and content cost per month                                          | `[NEEDS INPUT]` |                                                    |
+| A13 | Salaries or stipends, if any                                                  | `[NEEDS INPUT]` | No salary has been recorded                        |
+| A14 | Payment cycle: when the gateway settles and when providers are paid           | `[NEEDS INPUT]` | Working-capital risk                               |
 
 ## Revenue model
 
@@ -56,14 +56,18 @@ A student who tops up 100 receives 98 in balance. The 2 points are Student Hub's
 gateway's own charge. The gateway's charge is not known and could consume most of the margin at small
 ticket sizes, which is why A5 sits at the top of the sensitivity list.
 
-**R2: private-university subscription.**
+**R2: funding from private universities.**
 
 ```
-subscription revenue = universities subscribed × annual price per university
+funding revenue = sum of contributions from private universities that fund the project
 ```
 
-Public and national universities are free, so this line covers only private institutions. Price,
-invoicing, term length and what the subscription includes are not decided.
+Public and national universities are free, so this line covers only private institutions, and it is a
+funding contribution rather than a subscription product. It is therefore modelled as a discrete
+contribution per year, not as recurring revenue per seat or per student. The amount, the form
+(one-off or staged), the timing and any condition attached are not decided. A contribution reduces
+the top-up volume needed to cover fixed cost, which is why it sits with the break-even calculation
+below rather than in the per-student unit economics.
 
 **R3: advertising on Student Hub channels.**
 
@@ -103,6 +107,16 @@ For example, if monthly fixed cost is X and the gateway charges nothing, break-e
 50 × X. At a 1% gateway fee, it is 100 × X. That doubling is the single most important unknown in the
 model.
 
+Private-university funding enters here rather than in the per-student economics. A contribution of C
+per year reduces the monthly fixed cost the commission has to cover:
+
+```
+required top-up value per month = (monthly fixed cost − C ÷ 12) ÷ (2% − gateway percentage fee)
+```
+
+Because the amount of C is unknown, the model treats it as a separate line that lowers the volume
+needed, not as a revenue forecast.
+
 ## Worked arithmetic (illustration, not a forecast)
 
 The arithmetic below shows the shape of the revenue line using round numbers. None of the inputs is
@@ -120,25 +134,25 @@ per student, so the model depends on volume and on the gateway fee.
 
 Fill each cell once the assumptions are decided. The rows are fixed so the model stays comparable.
 
-| Line                             | Year 1          | Year 2          | Year 3          |
-| -------------------------------- | --------------- | --------------- | --------------- |
-| Universities live                | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Active faculties                 | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Activated students               | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Monthly active top-up users      | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Top-up value per year            | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Commission, gross                | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Gateway fees                     | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Private-university subscriptions | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Advertising                      | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Total revenue                    | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Hosting, database, tools         | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Support and onboarding           | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Marketing                        | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Team                             | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Total cost                       | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Net result                       | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
-| Cash balance at year end         | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Line                              | Year 1          | Year 2          | Year 3          |
+| --------------------------------- | --------------- | --------------- | --------------- |
+| Universities live                 | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Active faculties                  | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Activated students                | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Monthly active top-up users       | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Top-up value per year             | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Commission, gross                 | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Gateway fees                      | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Funding from private universities | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Advertising                       | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Total revenue                     | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Hosting, database, tools          | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Support and onboarding            | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Marketing                         | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Team                              | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Total cost                        | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Net result                        | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
+| Cash balance at year end          | `[NEEDS INPUT]` | `[NEEDS INPUT]` | `[NEEDS INPUT]` |
 
 ## Scenarios
 
@@ -146,19 +160,19 @@ Define three cases once the inputs exist, and keep the definitions fixed:
 
 - **Conservative.** One university, one faculty, no gateway yet, revenue from advertising only.
 - **Base.** Two universities, gateway live, commission plus advertising, no private-university
-  subscription.
-- **Upside.** Two universities plus one private university on subscription, and commission at the
+  funding.
+- **Upside.** Two universities plus one private university funding the project, and commission at the
   higher end of observed top-up behaviour.
 
 The conservative case is the one to fund against, because it is the only one that does not depend on a
-payment gateway or a private-university sale.
+payment gateway or on a private-university funding commitment.
 
 ## Sensitivity, in order of impact
 
 1. **Gateway fee (A5).** At small ticket sizes it can erase the 2% margin.
 2. **Top-up frequency and value (A3, A4).** The model is linear in both.
 3. **Activation rate (A1).** A free institution that activates nobody produces no revenue.
-4. **Private-university price (A7).** One subscription could outweigh a year of commission at pilot
+4. **Private-university funding (A7).** One contribution could outweigh a year of commission at pilot
    scale.
 5. **Support cost per faculty (A10).** The cost that grows with success.
 

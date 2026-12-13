@@ -63,7 +63,7 @@ totals and does not repeat either percentage.
 
 The TAM is a student population, not a revenue pool, because the model does not charge students or
 public universities per seat. Revenue comes from commission on money students already spend on
-campus, from advertising, and from private-university subscriptions. A per-student revenue estimate
+campus, from advertising, and from private universities that fund the project. A per-student revenue estimate
 therefore needs two inputs nobody has supplied: how much a student tops up per month, and how often.
 The [financial model](07-Financial-Model.md) holds those as open assumptions.
 
@@ -141,7 +141,8 @@ The buyer is not a single person:
 - **The student union** is the loudest user and the reason a faculty tries the platform.
 - **University leadership** controls whether a platform may operate with its name and its students.
   The owner has already approached a university president in writing for support.
-- **Private universities** buy as institutions, on an annual subscription.
+- **Private universities** support the project as institutions by funding it; the amount and form are
+  not decided.
 
 Adoption is therefore institutional and slow by nature. That is also the barrier: a competitor would
 have to win the same offices.

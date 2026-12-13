@@ -69,5 +69,5 @@ implications of the roadmap, not hiring decisions.
 | ------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
 | Single founder, no formal team              | Bus factor of one; programme reviewers will ask     | Written roles and at least one committed partner |
 | Contributor history is undocumented         | The "30+ students" claim cannot be evidenced        | A simple roster with names, roles and dates      |
-| No sales or finance capability              | Pilot and subscription conversations stall          | An advisor or a first hire in each               |
+| No sales and finance capability             | Pilot and funding conversations stall               | An advisor or a first hire in each               |
 | Volunteer model ends when students graduate | Continuity risk at the worst moment, the pilot year | Paid or credited roles for the pilot team        |

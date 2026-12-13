@@ -85,12 +85,14 @@ transactions. `[NEEDS INPUT: provider conversations, commission or listing fee i
 system that owns degree records.
 
 **What they get.** The same platform, configured for their faculties, with their own Student Affairs
-offices and their own providers, under an annual subscription.
+offices and their own providers, funded by their contribution to the project rather than a per-seat
+licence.
 
 **Evidence it works.** The platform already supports multiple universities and faculties with scoped
 data, and the institution layer is generic rather than hard-coded to one university.
 
-**What is unproven.** Price, procurement path and willingness to buy from an early-stage vendor.
+**What is unproven.** The amount and form of their funding, the procurement path, and willingness to
+support an early-stage project.
 `[NEEDS INPUT: any conversation with a private university]`.
 
 ## Why the product is defensible
@@ -109,7 +111,7 @@ data, and the institution layer is generic rather than hard-coded to one univers
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | "Universities already have a system"      | Not for student-life operations. This sits beside the academic system.                                                                    |
 | "Students will not adopt another app"     | They do not have to: activation comes from their own Student Affairs office, and the account covers services they already use.            |
-| "There is no revenue until payments work" | True for the commission line. Advertising and private-university subscriptions do not depend on the gateway.                              |
+| "There is no revenue until payments work" | True for the commission line. Advertising and private-university funding do not depend on the gateway.                                    |
 | "This is a student project"               | It began as one. It is now a built platform with a defined role model, a release process and CI. What it lacks is a real pilot, not code. |
 | "How big is the pilot?"                   | Unknown until the universities share student counts. `[NEEDS INPUT]`                                                                      |
 
