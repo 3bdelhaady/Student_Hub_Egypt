@@ -45,7 +45,10 @@ export const auth = betterAuth({
   emailVerification: emailSecurity.enabled
     ? {
         sendOnSignUp: true,
-        sendOnSignIn: true,
+        // Off on purpose: accounts created before the activation timestamp sign in without
+        // verification, and mailing their reserved test addresses on every sign-in only
+        // produces bounces. Lost verification links are re-sent from /verify-email.
+        sendOnSignIn: false,
         autoSignInAfterVerification: true,
         expiresIn: 3600,
         sendVerificationEmail: async ({ user, url }) =>

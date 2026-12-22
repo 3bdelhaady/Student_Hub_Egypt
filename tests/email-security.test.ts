@@ -9,7 +9,12 @@ import {
   emailSecurityConfig,
   needsEmailVerification,
 } from '../src/modules/identity/email-security';
-import { authEmailContent } from '../src/lib/auth-email';
+import {
+  authEmailContent,
+  authEmailProvider,
+  authEmailRequest,
+  parseSenderAddress,
+} from '../src/lib/auth-email';
 test('email gate preserves old accounts and requires complete setup', () => {
   assert.equal(emailSecurityConfig({}).enabled, false);
   assert.throws(() => emailSecurityConfig({ AUTH_EMAIL_ENABLED: 'true' }));
@@ -34,6 +39,62 @@ test('email gate preserves old accounts and requires complete setup', () => {
     ),
   );
 });
+test('provider selection and request shape stay explicit', () => {
+  assert.throws(() => authEmailProvider({}));
+  assert.equal(authEmailProvider({ BREVO_API_KEY: 'k' }), 'brevo');
+  assert.equal(authEmailProvider({ RESEND_API_KEY: 'k' }), 'resend');
+  assert.equal(authEmailProvider({ BREVO_API_KEY: 'k', AUTH_EMAIL_PROVIDER: 'Resend' }), 'resend');
+  assert.throws(() => authEmailProvider({ AUTH_EMAIL_PROVIDER: 'sendgrid' }));
+  assert.deepEqual(parseSenderAddress('Student Hub Egypt <no-reply@hub.example>'), {
+    name: 'Student Hub Egypt',
+    email: 'no-reply@hub.example',
+  });
+  assert.deepEqual(parseSenderAddress('no-reply@hub.example'), { email: 'no-reply@hub.example' });
+  assert.throws(() => parseSenderAddress('Student Hub Egypt'));
+  const content = authEmailContent(
+    'verify',
+    'https://hub.example/api/auth/x?token=1',
+    'https://hub.example',
+  );
+  const brevo = authEmailRequest(
+    'brevo',
+    'Student Hub Egypt <no-reply@hub.example>',
+    'person@example.test',
+    content,
+    'brevo-key',
+  );
+  assert.equal(brevo.url, 'https://api.brevo.com/v3/smtp/email');
+  assert.equal(brevo.headers['api-key'], 'brevo-key');
+  assert.deepEqual(brevo.body.sender, { name: 'Student Hub Egypt', email: 'no-reply@hub.example' });
+  assert.deepEqual(brevo.body.to, [{ email: 'person@example.test' }]);
+  assert.equal(brevo.body.textContent, content.text);
+  assert.equal(brevo.body.subject, content.subject);
+  const resend = authEmailRequest(
+    'resend',
+    'no-reply@hub.example',
+    'person@example.test',
+    content,
+    'resend-key',
+  );
+  assert.equal(resend.url, 'https://api.resend.com/emails');
+  assert.equal(resend.headers.Authorization, 'Bearer resend-key');
+  assert.deepEqual(resend.body.to, ['person@example.test']);
+  assert.equal(resend.body.from, 'no-reply@hub.example');
+});
+test('activation accepts either provider key', () => {
+  const base = {
+    AUTH_EMAIL_ENABLED: 'true',
+    AUTH_EMAIL_REQUIRED_FROM: '2026-01-01T00:00:00Z',
+    AUTH_EMAIL_FROM: 'no-reply@hub.example',
+  };
+  assert.equal(emailSecurityConfig({ ...base, BREVO_API_KEY: 'k' }).enabled, true);
+  assert.equal(emailSecurityConfig({ ...base, RESEND_API_KEY: 'k' }).enabled, true);
+  assert.throws(() => emailSecurityConfig(base));
+  assert.throws(() => emailSecurityConfig({ ...base, AUTH_EMAIL_PROVIDER: 'brevo' }));
+  assert.throws(() =>
+    emailSecurityConfig({ ...base, BREVO_API_KEY: 'k', AUTH_EMAIL_PROVIDER: 'sendgrid' }),
+  );
+});
 test('disposable verification and recovery integration', () => {
   const root = process.cwd(),
     temp = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-email-test-'));
@@ -46,8 +107,10 @@ test('disposable verification and recovery integration', () => {
     BETTER_AUTH_SECRET: randomBytes(40).toString('hex'),
     AUTH_EMAIL_ENABLED: 'true',
     AUTH_EMAIL_REQUIRED_FROM: '2026-01-01T00:00:00Z',
-    AUTH_EMAIL_FROM: 'test@example.test',
-    RESEND_API_KEY: 'disposable-mocked-no-actual-key',
+    AUTH_EMAIL_FROM: 'Student Hub Egypt <no-reply@studenthubeg.tech>',
+    AUTH_EMAIL_PROVIDER: 'brevo',
+    BREVO_API_KEY: 'disposable-mocked-no-actual-key',
+    RESEND_API_KEY: '',
   };
   const run = (file: string) =>
     spawnSync(

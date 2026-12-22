@@ -7,8 +7,12 @@ let stage = 'imports';
 async function main() {
   const sent: { to: string[]; text: string }[] = [];
   globalThis.fetch = async (_input, init) => {
-    sent.push(JSON.parse(String(init?.body)));
-    return new Response('{}', { status: 200 });
+    const body = JSON.parse(String(init?.body));
+    sent.push({
+      to: body.to.map((v: string | { email: string }) => (typeof v === 'string' ? v : v.email)),
+      text: body.textContent ?? body.text,
+    });
+    return new Response('{}', { status: 201 });
   };
   const { auth } = await import('../src/lib/auth');
   const { db } = await import('../src/db');
