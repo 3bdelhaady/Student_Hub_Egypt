@@ -90,7 +90,8 @@ test('the authentication email carries an English HTML card and a plain-text twi
   assert.match(content.subject, /^Confirm your Student Hub Egypt email address$/);
   assert.match(content.html, /^<!DOCTYPE html>/);
   assert.match(content.html, /Verify my email/);
-  assert.match(content.html, /color-scheme" content="light only"/);
+  assert.match(content.html, /color-scheme" content="light dark"/);
+  assert.match(content.html, /@media \(prefers-color-scheme: dark\)/);
   assert.ok(
     content.html.includes('href="https://hub.example/api/auth/verify-email?token=1&amp;a=2"'),
     'the button points at the escaped link',
