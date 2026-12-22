@@ -1,7 +1,11 @@
 'use client';
 import { createAuthClient } from 'better-auth/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import {
+  readPendingVerification,
+  type PendingVerification,
+} from '@/modules/identity/pending-verification';
 const client = createAuthClient();
 export function EmailSecurityForm({
   mode,
@@ -14,7 +18,12 @@ export function EmailSecurityForm({
 }) {
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState(''),
-    [failed, setFailed] = useState('');
+    [failed, setFailed] = useState(''),
+    [pending, setPending] = useState<PendingVerification | null>(null);
+  useEffect(() => {
+    if (mode === 'verify') setPending(readPendingVerification());
+  }, [mode]);
+  const registered = mode === 'verify' && pending ? pending : null;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -32,11 +41,24 @@ export function EmailSecurityForm({
         });
         if (result.error) setFailed('انتهت صلاحية الرابط أو تعذر الحفظ. اطلب رابطًا جديدًا.');
         else setMessage('تم تغيير كلمة المرور وتسجيل خروج الجلسات السابقة. يمكنك تسجيل الدخول.');
+      } else if (mode === 'verify') {
+        const email = registered ? registered.email : String(data.get('email') || '');
+        if (!email) {
+          setFailed('اكتب البريد الإلكتروني.');
+          return;
+        }
+        await client.sendVerificationEmail({
+          email,
+          callbackURL: registered ? registered.callbackURL : '/registration',
+        });
+        setMessage(
+          registered
+            ? `أرسلنا رابط تأكيد جديد إلى ${email}. راجع البريد الوارد والرسائل غير المرغوب فيها.`
+            : 'إذا كان البريد مسجلًا ومؤهلًا، ستصلك رسالة. راجع البريد الوارد والرسائل غير المرغوب فيها.',
+        );
       } else {
-        const email = String(data.get('email'));
-        if (mode === 'verify')
-          await client.sendVerificationEmail({ email, callbackURL: '/registration' });
-        else await client.requestPasswordReset({ email, redirectTo: '/reset-password' });
+        const email = String(data.get('email') || '');
+        await client.requestPasswordReset({ email, redirectTo: '/reset-password' });
         setMessage(
           'إذا كان البريد مسجلًا ومؤهلًا، ستصلك رسالة. راجع البريد الوارد والرسائل غير المرغوب فيها.',
         );
@@ -51,8 +73,15 @@ export function EmailSecurityForm({
     <>
       {mode === 'verify' && (
         <p>
-          افتح رابط التأكيد الذي يصلك على بريدك، ثم سجّل الدخول لاستكمال طلب عضويتك. يمكنك طلب رابط
-          آخر أدناه.
+          {registered ? (
+            <>
+              أرسلنا رابط التأكيد إلى <span dir="ltr">{registered.email}</span>، وهو البريد الذي
+              سجّلت به. افتح الرابط من بريدك ثم سجّل الدخول لاستكمال طلب عضويتك، أو اطلب رابطًا جديدًا
+              من هنا دون كتابة البريد مرة أخرى.
+            </>
+          ) : (
+            'افتح رابط التأكيد الذي يصلك على بريدك، ثم سجّل الدخول لاستكمال طلب عضويتك. يمكنك طلب رابط آخر أدناه.'
+          )}
         </p>
       )}
       <form className="form-stack" onSubmit={submit}>
@@ -81,7 +110,7 @@ export function EmailSecurityForm({
               />
             </label>
           </>
-        ) : (
+        ) : registered ? null : (
           <label>
             البريد الإلكتروني
             <input
@@ -104,7 +133,13 @@ export function EmailSecurityForm({
           className="button primary"
           disabled={busy || (mode === 'reset' && (!token || !!message))}
         >
-          {busy ? 'لحظة واحدة…' : mode === 'reset' ? 'حفظ كلمة المرور' : 'إرسال الرابط'}
+          {busy
+            ? 'لحظة واحدة…'
+            : mode === 'reset'
+              ? 'حفظ كلمة المرور'
+              : registered
+                ? 'إعادة إرسال رابط التأكيد'
+                : 'إرسال الرابط'}
         </button>
       </form>
       <p>

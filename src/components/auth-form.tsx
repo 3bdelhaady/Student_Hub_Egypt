@@ -8,6 +8,7 @@ import { type UniversityOption, type FacultyOption } from './academic-selects';
 import { SignupScopeSelects, type SignupInstitution } from './signup-scope-selects';
 import type { SignupKind } from '@/modules/identity/signup-policy';
 import { requestAgentRegistration } from '@/modules/identity/registration';
+import { rememberPendingVerification } from '@/modules/identity/pending-verification';
 import { joinUniversity } from '@/modules/membership/actions';
 import { ArrowLeft, LogIn, Mail, LockKeyhole, Eye, EyeOff } from 'lucide-react';
 const client = createAuthClient();
@@ -59,6 +60,10 @@ export function AuthForm({
           });
       if (result.error) {
         if (emailSecurity && result.error.code === 'EMAIL_NOT_VERIFIED') {
+          rememberPendingVerification({
+            email: String(data.get('email')),
+            callbackURL: studentReturnPath(next, '/account'),
+          });
           router.push('/verify-email');
           return;
         }
@@ -69,6 +74,10 @@ export function AuthForm({
         );
       } else {
         if (register && emailSecurity) {
+          rememberPendingVerification({
+            email: String(data.get('email')),
+            callbackURL: accountType === 'student' ? '/account' : '/registration',
+          });
           router.push('/verify-email');
           router.refresh();
           return;
