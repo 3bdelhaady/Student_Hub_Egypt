@@ -6,7 +6,6 @@ import { portalRequests } from '@/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
 import { requestStatuses, requestLabels } from '@/modules/portal/policy';
 import { ClipboardList } from 'lucide-react';
-export const metadata = { title: 'طلباتي' };
 export default async function Requests({
   searchParams,
 }: {

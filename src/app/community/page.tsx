@@ -9,7 +9,6 @@ import { listUniversities, listFaculties } from '@/modules/catalog/queries';
 import { db } from '@/db';
 import { institutionContent, institutions, faculties, studentOrganizations } from '@/db/schema';
 import { and, or, eq, isNull, desc } from 'drizzle-orm';
-export const metadata = { title: 'النشرات الإخبارية' };
 export default async function Community({
   searchParams,
 }: {

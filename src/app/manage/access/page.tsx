@@ -13,7 +13,6 @@ import {
 } from '@/modules/institution/policy';
 import { AgentReviewForm } from '@/components/institution-forms';
 import { MobileDisclosure } from '@/components/mobile-disclosure';
-export const metadata = { title: 'صلاحيات اتحاد وأنشطة الكلية' };
 export default async function Access({
   searchParams,
 }: {

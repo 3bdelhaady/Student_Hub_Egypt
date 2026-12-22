@@ -1,5 +1,4 @@
 import Certificates from '@/components/certificate-management';
-export const metadata = { title: 'سجل الشهادات' };
 export default async function Page({
   searchParams,
 }: {

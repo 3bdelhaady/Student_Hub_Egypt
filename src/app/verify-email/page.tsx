@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { AuthScreen } from '@/components/auth-screen';
 import { EmailSecurityForm } from '@/components/email-security-form';
 import { emailSecurityConfig } from '@/modules/identity/email-security';
-export const metadata = { title: 'أمان الحساب', robots: { index: false, follow: false } };
+export const metadata = { robots: { index: false, follow: false } };
 export default async function Page({
   searchParams,
 }: {

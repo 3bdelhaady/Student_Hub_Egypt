@@ -6,7 +6,6 @@ import { CourseCard, Empty } from '@/components/ui';
 import { Search } from 'lucide-react';
 import { CourseSelection } from '@/components/course-selection';
 import { savedCourseNavigation } from '@/modules/learning/queries';
-export const metadata = { title: 'المقررات الدراسية' };
 export default async function Courses({
   searchParams,
 }: {

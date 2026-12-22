@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Database, ChartNoAxesCombined, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import { PrintPolicy } from '@/components/print-policy';
-export const metadata = { title: 'سياسة خصوصية البيانات' };
 export default function Privacy() {
   return (
     <div className="reference-document container privacy-document">

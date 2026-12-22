@@ -8,7 +8,6 @@ import { listUniversities, listFaculties } from '@/modules/catalog/queries';
 import { StudentDetailsForm } from '@/components/portal-forms';
 import { JoinForm } from '@/components/forms';
 import { UserRound } from 'lucide-react';
-export const metadata = { title: 'بيانات الطالب وتفعيل الحساب' };
 const statuses: Record<string, string> = {
   active: 'مفعّل',
   pending: 'قيد المراجعة',

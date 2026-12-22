@@ -5,7 +5,6 @@ import { db } from '@/db';
 import { portalNotifications } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { markNotificationsRead } from '@/modules/portal/actions';
-export const metadata = { title: 'الإشعارات' };
 export default async function Notifications() {
   const v = await requireViewer('/notifications');
   const rows = await db

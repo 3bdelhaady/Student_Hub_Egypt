@@ -23,7 +23,6 @@ import {
   Files,
   LayoutDashboard,
 } from 'lucide-react';
-export const metadata = { title: 'إدارة المجتمع' };
 const tabs = [
   ['overview', 'نظرة عامة', LayoutDashboard],
   ['courses', 'المقررات', BookOpen],

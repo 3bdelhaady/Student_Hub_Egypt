@@ -5,7 +5,6 @@ import { eq } from 'drizzle-orm';
 import { requireViewer } from '@/lib/session';
 import { listUniversities, listFaculties } from '@/modules/catalog/queries';
 import { AgentRegistrationForm } from '@/components/agent-registration-form';
-export const metadata = { title: 'طلب تفعيل حساب الوكيل' };
 export default async function Registration() {
   const v = await requireViewer('/registration');
   if (v.institutionAgent) redirect('/agent');

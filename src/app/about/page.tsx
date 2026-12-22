@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { BookOpen, Users, Compass } from 'lucide-react';
-export const metadata = { title: 'عن مجتمعنا' };
 export default function About() {
   return (
     <>

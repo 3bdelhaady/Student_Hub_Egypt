@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { CreditCard, PlusCircle, History, CalendarClock } from 'lucide-react';
 import { requireStudentViewer } from '@/lib/session';
-export const metadata = { title: 'كرت مركز الطلاب' };
 export default async function Card() {
   const v = await requireStudentViewer('/card');
   return (

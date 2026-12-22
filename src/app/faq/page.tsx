@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { publicFaqItems } from '@/lib/faq';
-export const metadata = { title: 'الأسئلة الشائعة' };
 export default function FAQ() {
   return (
     <section className="reference-document faq-document container">

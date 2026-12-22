@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation';
 import { PortalCatalog } from '@/components/portal-catalog';
-export const metadata = { title: 'المتجر' };
 export default async function Store({
   searchParams,
 }: {

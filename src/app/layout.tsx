@@ -10,7 +10,7 @@ import { canReadAcademic } from '@/lib/policy';
 import { publicCourses } from '@/modules/content/queries';
 import { savedCourseNavigation } from '@/modules/learning/queries';
 export const metadata: Metadata = {
-  title: { default: 'Student Hub Egypt | مجتمعك الجامعي', template: '%s | Student Hub' },
+  title: 'Student Hub Egypt',
   description: 'مجتمع جامعي يقوده الطلاب، مقررات منظمة وأخبار وفرص في مكان واحد.',
 };
 export const dynamic = 'force-dynamic';

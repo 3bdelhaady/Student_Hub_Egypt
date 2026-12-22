@@ -8,7 +8,6 @@ import { AcademicTeams } from '@/components/academic-teams';
 import { PortalCatalog } from '@/components/portal-catalog';
 import { StudentVoice } from '@/components/student-voice';
 import { LearningCenter } from '@/components/learning-center';
-export const metadata = { title: 'الخدمات الأساسية' };
 export default async function Services({
   searchParams,
 }: {

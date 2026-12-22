@@ -19,7 +19,6 @@ import { canManagePortalEntry, canReadPortalEntry } from '@/modules/portal/queri
 import { requestStatuses, commerceKinds } from '@/modules/portal/policy';
 import { RequestReply, RequestDecision } from '@/components/portal-forms';
 import { money } from '@/components/portal-catalog';
-export const metadata = { title: 'متابعة الطلب' };
 export default async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const v = await requireViewer('/requests/' + id);

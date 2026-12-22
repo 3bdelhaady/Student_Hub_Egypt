@@ -6,7 +6,6 @@ import { db } from '@/db';
 import { courses, teamCourseSettings, institutions, faculties } from '@/db/schema';
 import { requireStudentViewer } from '@/lib/session';
 import { AcademicTeamCreationForm } from '@/components/academic-team-creation-form';
-export const metadata = { title: 'طلب إنشاء فريق أكاديمي' };
 export default async function NewTeam({
   searchParams,
 }: {

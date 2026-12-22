@@ -5,7 +5,6 @@ import { requireViewer } from '@/lib/session';
 import { db } from '@/db';
 import { guestMessages } from '@/db/schema';
 import { setGuestMessageStatus } from '@/modules/portal/guest-messages';
-export const metadata = { title: 'رسائل الزوار' };
 const labels: Record<string, string> = { new: 'جديدة', read: 'تمت القراءة', archived: 'مؤرشفة' };
 export default async function GuestMessages() {
   const v = await requireViewer();

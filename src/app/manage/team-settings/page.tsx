@@ -7,7 +7,6 @@ import { academicActor, studentCourseScopeSql } from '@/modules/agent-academic/q
 import { activeEntryScope } from '@/modules/portal/queries';
 import { hasSectionRight } from '@/modules/institution/section-policy';
 import { TeamCourseSettingsForm } from '@/components/team-course-settings-form';
-export const metadata = { title: 'تفعيل فريق أكاديمي لمقرر دراسي' };
 export default async function TeamSettings() {
   const v = await requireViewer(),
     a = await academicActor(v);

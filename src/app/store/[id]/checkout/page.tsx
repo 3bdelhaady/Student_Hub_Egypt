@@ -13,7 +13,6 @@ import { housingDetails } from '@/modules/portal/housing';
 import { StoreCheckout } from '@/components/store-checkout';
 import { money } from '@/components/portal-catalog';
 import { siteMediaUrl } from '@/modules/shared/site-url';
-export const metadata = { title: 'إتمام الطلب' };
 export default async function Checkout({
   params,
   searchParams,

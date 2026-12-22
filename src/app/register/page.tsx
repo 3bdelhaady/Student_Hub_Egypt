@@ -5,7 +5,6 @@ import { eq } from 'drizzle-orm';
 import { AuthForm } from '@/components/auth-form';
 import { AuthScreen } from '@/components/auth-screen';
 import { listUniversities, listFaculties } from '@/modules/catalog/queries';
-export const metadata = { title: 'إنشاء حساب جديد' };
 export default async function Register({
   searchParams,
 }: {

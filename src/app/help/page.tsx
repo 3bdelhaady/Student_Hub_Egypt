@@ -6,7 +6,6 @@ import { LifeBuoy, MessageCircle, ClipboardList, ShieldCheck, Search } from 'luc
 import { RequestForm } from '@/components/portal-forms';
 import { viewer } from '@/lib/session';
 import { LandingContact } from '@/components/landing-contact';
-export const metadata = { title: 'التواصل والدعم' };
 export default async function Help({
   searchParams,
 }: {

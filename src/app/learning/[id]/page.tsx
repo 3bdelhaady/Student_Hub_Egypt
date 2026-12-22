@@ -8,7 +8,6 @@ import { externalUrlHost } from '@/modules/shared/url';
 import { changePersonalResource, deletePersonalCourse } from '@/modules/personal-learning/actions';
 import { ActionForm } from '@/components/portal-forms';
 import { PersonalResourceForm, PersonalCourseEditForm } from '@/components/personal-learning-forms';
-export const metadata = { title: 'دورتي الخاصة' };
 export default async function PersonalCourse({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const v = await requireStudentViewer('/learning/' + id);

@@ -1,5 +1,4 @@
 import AgentPage from '@/app/agent/page';
-export const metadata = { title: 'إدارة محتوى الجهة' };
 export default async function Content({
   searchParams,
 }: {

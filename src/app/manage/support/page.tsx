@@ -7,7 +7,6 @@ import { portalRequests, supportDestinations, user } from '@/db/schema';
 import { eq, and, desc, isNull } from 'drizzle-orm';
 import { supportAccess } from '@/modules/portal/support';
 import { requestStatuses } from '@/modules/portal/policy';
-export const metadata = { title: 'صندوق الواردات' };
 export default async function SupportInbox({
   searchParams,
 }: {

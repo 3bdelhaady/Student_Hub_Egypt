@@ -9,7 +9,6 @@ import { socialAccess, socialChannels, socialStates } from '@/modules/social/pol
 import { SocialMediaPreview } from '@/components/social-media-preview';
 import { SocialPostForm } from '@/components/social-post-form';
 import { cairoInput } from '@/modules/shared/datetime';
-export const metadata = { title: 'إدارة قنوات التواصل' };
 export default async function Social() {
   const v = await requireViewer('/manage/social'),
     a = v.institutionAgent;

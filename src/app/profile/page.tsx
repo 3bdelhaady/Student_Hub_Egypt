@@ -12,7 +12,6 @@ import { StudentDetailsForm } from '@/components/portal-forms';
 import { AccountModeSettings } from '@/components/account-mode-settings';
 import { signOut } from '@/modules/identity/actions';
 import { UserRound, LogOut } from 'lucide-react';
-export const metadata = { title: 'الملف الشخصي' };
 export default async function Profile({
   searchParams,
 }: {

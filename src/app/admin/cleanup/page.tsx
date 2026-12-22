@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { cleanupPreview } from '@/modules/institution/requested-cleanup';
 import { CleanupForm } from './form';
 import Link from 'next/link';
-export const metadata = { title: 'مراجعة التنظيف المحدد' };
 export default async function Cleanup() {
   const v = await requireViewer();
   if (!v.platformAdmin) notFound();

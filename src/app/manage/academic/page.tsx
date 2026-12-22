@@ -11,7 +11,6 @@ import { activeAgent } from '@/modules/institution/policy';
 import { CourseForm, ResourceForm } from '@/components/forms';
 import { DeleteAgentResource } from '@/components/agent-academic-forms';
 import { saveAgentCourse, saveAgentResource } from '@/modules/agent-academic/actions';
-export const metadata = { title: 'مساحة العمل الأكاديمية للوكيل' };
 export default async function Academic({
   searchParams,
 }: {

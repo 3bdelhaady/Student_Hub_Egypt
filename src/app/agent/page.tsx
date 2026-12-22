@@ -30,7 +30,6 @@ import {
   accountRoleLabel,
   agentStatusLabels,
 } from '@/modules/institution/policy';
-export const metadata = { title: 'مساحة الوكيل' };
 export default async function AgentPage({
   searchParams,
 }: {

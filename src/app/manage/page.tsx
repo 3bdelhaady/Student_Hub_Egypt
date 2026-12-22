@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import { requireViewer } from '@/lib/session';
 import { ManagementWorkspace } from '@/components/management-workspace';
-export const metadata = { title: 'إدارة الخدمات والطلبات' };
 export default async function Manage(props: Parameters<typeof ManagementWorkspace>[0]) {
   const v = await requireViewer();
   if (!v.platformAdmin && v.institutionAgent?.department === 'private_sector') {
