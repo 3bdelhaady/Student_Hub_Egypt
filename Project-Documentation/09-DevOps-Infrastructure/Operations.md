@@ -4,7 +4,7 @@
 
 Repository: https://github.com/3bdelhaady/Student_Hub_Egypt
 
-Development site: https://student-hub-egypt.vercel.app
+Development site: https://studenthubeg.tech
 
 Source-to-host deploy uses Vercel. `vercel.json` currently runs build, migrations, seed and configured demo provisioning. Keep this documented as it is, not as an already separated release pipeline. A dedicated migration job/preview isolation remains work. Database-provider backup settings are not verified.
 

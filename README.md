@@ -6,7 +6,7 @@ Start with [Project-Documentation](Project-Documentation/README.md), the maintai
 
 ## Current development release (0.3.0)
 
-The current development site is https://student-hub-egypt.vercel.app. It is a modular monolith with student, agent and platform-admin workspaces. Domain actions, queries and schema definitions are separated for future growth.
+The current development site is https://studenthubeg.tech. It is a modular monolith with student, agent and platform-admin workspaces. Domain actions, queries and schema definitions are separated for future growth.
 
 Arabic-only, responsive university community platform under active development, based on the supplied Student Hub Figma. This is a development/demo release, not a production launch or a claim that the entire Figma project is complete.
 
