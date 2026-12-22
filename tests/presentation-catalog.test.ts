@@ -6,7 +6,7 @@ test('catalog structured fields accept hosted artwork and preserve real values',
   const h = housingDetails({
     type: 'room',
     rooms: 3,
-    gallery: ['https://student-hub-egypt.vercel.app/catalog/housing.svg'],
+    gallery: ['https://studenthubeg.tech/catalog/housing.svg'],
   });
   assert.equal(h.rooms, 3);
   const r = restaurantDetails({
@@ -16,7 +16,7 @@ test('catalog structured fields accept hosted artwork and preserve real values',
         id: 'm',
         title: 'وجبة غداء',
         priceMinor: 12500,
-        imageUrl: 'https://student-hub-egypt.vercel.app/catalog/meal.svg',
+        imageUrl: 'https://studenthubeg.tech/catalog/meal.svg',
       },
     ],
   });

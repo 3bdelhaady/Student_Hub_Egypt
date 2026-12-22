@@ -12,6 +12,7 @@ import { restaurantDetails } from '@/modules/portal/restaurants';
 import { housingDetails } from '@/modules/portal/housing';
 import { StoreCheckout } from '@/components/store-checkout';
 import { money } from '@/components/portal-catalog';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 export const metadata = { title: 'إتمام الطلب' };
 export default async function Checkout({
   params,
@@ -85,7 +86,7 @@ export default async function Checkout({
           />
           <aside className="store-order-summary">
             <h1>ملخص الطلب</h1>
-            {e.imageUrl && <img src={e.imageUrl} alt="" />}
+            {e.imageUrl && <img src={siteMediaUrl(e.imageUrl)} alt="" />}
             <h2>{e.title}</h2>
             <p>{e.location}</p>
             {!['restaurant', 'ticket'].includes(e.kind) && <strong>{money(e.priceMinor)}</strong>}

@@ -12,6 +12,7 @@ import {
 import type { PortalEntry } from '@/modules/portal/queries';
 import { SaveEntryButton } from './portal-forms';
 import { VolunteerApplicationPanel } from './volunteer-application-panel';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 export async function VolunteerDetail({
   entry,
   signedIn,
@@ -60,7 +61,7 @@ export async function VolunteerDetail({
       <div className="volunteer-layout">
         <article className="volunteer-panel volunteer-description">
           {entry.imageUrl ? (
-            <img className="volunteer-detail-image" src={entry.imageUrl} alt="" />
+            <img className="volunteer-detail-image" src={siteMediaUrl(entry.imageUrl)} alt="" />
           ) : (
             <HeartHandshake size={45} />
           )}

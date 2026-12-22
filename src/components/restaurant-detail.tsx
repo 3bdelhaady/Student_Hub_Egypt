@@ -8,6 +8,7 @@ import {
   restaurantHours,
   type RestaurantDetails,
 } from '@/modules/portal/restaurants';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 const money = (v: number) =>
   new Intl.NumberFormat('ar-EG', { style: 'currency', currency: 'EGP' }).format(v / 100);
 export function RestaurantDetail({
@@ -64,7 +65,7 @@ export function RestaurantDetail({
       </div>
       <header className="restaurant-cover">
         {r.cover ? (
-          <img src={r.cover} alt="كافر المطعم" />
+          <img src={siteMediaUrl(r.cover)} alt="كافر المطعم" />
         ) : (entry.imageUrls?.length || 0) > 1 ? (
           <HousingGallery images={entry.imageUrls!} title={entry.title} />
         ) : (
@@ -73,7 +74,7 @@ export function RestaurantDetail({
               src={
                 entry.imageUrl.endsWith('/catalog/meal.svg')
                   ? '/design/restaurant-banner.jpg'
-                  : entry.imageUrl
+                  : siteMediaUrl(entry.imageUrl)
               }
               alt=""
             />
@@ -83,7 +84,7 @@ export function RestaurantDetail({
           <span className="restaurant-brand-mark">
             {r.logo ? (
               <img
-                src={r.logo}
+                src={siteMediaUrl(r.logo)}
                 alt="لوجو المطعم"
                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
               />
@@ -133,7 +134,7 @@ export function RestaurantDetail({
                           '.jpg'
                         : i.imageUrl.endsWith('/catalog/meal.svg')
                           ? '/catalog/meal.svg'
-                          : i.imageUrl
+                          : siteMediaUrl(i.imageUrl)
                     }
                     alt={i.title}
                   />

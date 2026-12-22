@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { visiblePortalEntries } from '@/modules/portal/queries';
 import { entryLabels, commerceKinds } from '@/modules/portal/policy';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 import { portalSaved } from '@/db/schema';
 import { db } from '@/db';
 import { viewer, studentAreaViewer } from '@/lib/session';
@@ -257,7 +258,7 @@ export async function PortalCatalog({
               <article className="portal-card" key={e.id}>
                 <Link href={`${root}/${e.id}`} className="portal-card-art">
                   {e.imageUrl ? (
-                    <img src={e.imageUrl} alt={e.title} loading="lazy" />
+                    <img src={siteMediaUrl(e.imageUrl)} alt={e.title} loading="lazy" />
                   ) : e.kind === 'product' ? (
                     <ProductIcon title={e.title} />
                   ) : (

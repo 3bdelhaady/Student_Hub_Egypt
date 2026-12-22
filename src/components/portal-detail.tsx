@@ -10,6 +10,7 @@ import { VolunteerDetail } from './volunteer-detail';
 import { AcademicTeamDetail } from './academic-team-detail';
 import { PollBallot } from './poll-ballot';
 import { studentLoginPath } from '@/modules/shared/return-path';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 import { notFound } from 'next/navigation';
 import { db } from '@/db';
 import {
@@ -179,7 +180,7 @@ export async function PortalDetail({ id, service = false }: { id: string; servic
             {e.imageUrls.length > 1 ? (
               <HousingGallery images={e.imageUrls} title={e.title} />
             ) : e.imageUrl ? (
-              <img src={e.imageUrl} alt={e.title} />
+              <img src={siteMediaUrl(e.imageUrl)} alt={e.title} />
             ) : e.kind === 'product' ? (
               <ProductIcon title={e.title} size={100} />
             ) : (

@@ -46,7 +46,7 @@ export async function seedPresentationCatalog(db: typeof Database) {
       deposit: 1500,
       serviceFee: 0,
       mapUrl: '',
-      gallery: ['https://student-hub-egypt.vercel.app/catalog/housing.svg'],
+      gallery: ['https://studenthubeg.tech/catalog/housing.svg'],
     };
     const menu = [
       {
@@ -55,7 +55,7 @@ export async function seedPresentationCatalog(db: typeof Database) {
         description: 'دجاج مشوي مع أرز وسلطة موسمية.',
         category: 'الوجبات',
         priceMinor: 12500,
-        imageUrl: 'https://student-hub-egypt.vercel.app/catalog/meal.svg',
+        imageUrl: 'https://studenthubeg.tech/catalog/meal.svg',
         available: true,
       },
       {
@@ -64,7 +64,7 @@ export async function seedPresentationCatalog(db: typeof Database) {
         description: 'مكرونة مع صلصة طماطم وخضروات.',
         category: 'الوجبات',
         priceMinor: 6500,
-        imageUrl: 'https://student-hub-egypt.vercel.app/catalog/meal.svg',
+        imageUrl: 'https://studenthubeg.tech/catalog/meal.svg',
         available: true,
       },
       {
@@ -73,7 +73,7 @@ export async function seedPresentationCatalog(db: typeof Database) {
         description: 'خبز طازج ودجاج وخس وصوص.',
         category: 'ساندوتشات',
         priceMinor: 7500,
-        imageUrl: 'https://student-hub-egypt.vercel.app/catalog/meal.svg',
+        imageUrl: 'https://studenthubeg.tech/catalog/meal.svg',
         available: true,
       },
       {
@@ -82,7 +82,7 @@ export async function seedPresentationCatalog(db: typeof Database) {
         description: 'كوب عصير مع الوجبة.',
         category: 'مشروبات',
         priceMinor: 3000,
-        imageUrl: 'https://student-hub-egypt.vercel.app/catalog/meal.svg',
+        imageUrl: 'https://studenthubeg.tech/catalog/meal.svg',
         available: true,
       },
     ];

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Coffee, MapPin, ArrowLeft } from 'lucide-react';
 import type { PortalEntry } from '@/modules/portal/queries';
 import { restaurantHours, restaurantDetails } from '@/modules/portal/restaurants';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 export function RestaurantCatalog({
   entries,
   params,
@@ -59,7 +60,11 @@ export function RestaurantCatalog({
                 className="restaurant-card-art"
                 aria-label={'عرض قائمة ' + e.title}
               >
-                {e.imageUrl ? <img src={e.imageUrl} alt={e.title} /> : <Coffee size={48} />}
+                {e.imageUrl ? (
+                  <img src={siteMediaUrl(e.imageUrl)} alt={e.title} />
+                ) : (
+                  <Coffee size={48} />
+                )}
               </Link>
               <div>
                 <Coffee size={22} />

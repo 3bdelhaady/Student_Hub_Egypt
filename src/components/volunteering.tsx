@@ -18,6 +18,7 @@ import { studentAreaViewer } from '@/lib/session';
 import { visiblePortalEntries } from '@/modules/portal/queries';
 import { volunteerApplicationsOpen } from '@/modules/volunteering/policy';
 import { VolunteerApplicationPanel } from './volunteer-application-panel';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 export async function Volunteering({
   params,
 }: {
@@ -316,7 +317,7 @@ export async function Volunteering({
                         >
                           <span className="volunteer-opportunity-top">
                             {entry.imageUrl ? (
-                              <img src={entry.imageUrl} alt="" />
+                              <img src={siteMediaUrl(entry.imageUrl)} alt="" />
                             ) : (
                               <HeartHandshake size={32} />
                             )}

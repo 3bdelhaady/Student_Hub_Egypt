@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Home, MapPin, BedDouble, DoorOpen, ArrowLeft, Users } from 'lucide-react';
 import type { PortalEntry } from '@/modules/portal/queries';
 import { housingDetails, housingTypes, housingAudiences } from '@/modules/portal/housing';
+import { siteMediaUrl } from '@/modules/shared/site-url';
 import { money } from './portal-catalog';
 export type HousingParams = {
   q?: string;
@@ -123,7 +124,11 @@ export function HousingCatalog({
             return (
               <article key={e.id} className="housing-card">
                 <Link className="housing-card-art" href={'/store/' + e.id}>
-                  {e.imageUrl ? <img src={e.imageUrl} alt={e.title} /> : <Home size={54} />}
+                  {e.imageUrl ? (
+                    <img src={siteMediaUrl(e.imageUrl)} alt={e.title} />
+                  ) : (
+                    <Home size={54} />
+                  )}
                   <span className="tag">
                     {e.capacity === 0
                       ? 'غير متاح'
