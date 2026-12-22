@@ -1,3 +1,3 @@
 {
-  "buildCommand": "npm run build && npm run db:migrate && npm run db:seed && npm run demo:provision"
+  "buildCommand": "npm run build && npm run db:migrate && npm run db:seed && npm run demo:provision && npm run demo:provision-v3 && npm run demo:deactivate"
 }

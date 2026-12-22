@@ -18,7 +18,9 @@
     "integration:create": "tsx scripts/create-integration.ts",
     "integration:revoke": "tsx scripts/revoke-integration.ts",
     "demo:provision": "tsx scripts/provision-demo.ts",
-    "demo:status": "tsx scripts/demo-status.ts"
+    "demo:status": "tsx scripts/demo-status.ts",
+    "demo:provision-v3": "tsx scripts/provision-demo-v3.ts",
+    "demo:deactivate": "tsx scripts/deactivate-demo-accounts.ts"
   },
   "keywords": [],
   "author": "",
