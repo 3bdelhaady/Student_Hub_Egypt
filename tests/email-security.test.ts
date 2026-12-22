@@ -81,6 +81,31 @@ test('provider selection and request shape stay explicit', () => {
   assert.deepEqual(resend.body.to, ['person@example.test']);
   assert.equal(resend.body.from, 'no-reply@hub.example');
 });
+test('the authentication email carries an English HTML card and a plain-text twin', () => {
+  const content = authEmailContent(
+    'verify',
+    'https://hub.example/api/auth/verify-email?token=1&a=2',
+    'https://hub.example',
+  );
+  assert.match(content.subject, /^Confirm your Student Hub Egypt email address$/);
+  assert.match(content.html, /^<!DOCTYPE html>/);
+  assert.match(content.html, /Verify my email/);
+  assert.match(content.html, /color-scheme" content="light only"/);
+  assert.ok(
+    content.html.includes('href="https://hub.example/api/auth/verify-email?token=1&amp;a=2"'),
+    'the button points at the escaped link',
+  );
+  assert.ok(content.text.startsWith('STUDENT HUB'));
+  assert.ok(content.text.includes('https://hub.example/api/auth/verify-email?token=1&a=2'));
+  assert.ok(!content.html.includes('utm_') && !content.html.includes('<img'));
+  const reset = authEmailContent(
+    'reset',
+    'https://hub.example/api/auth/reset-password/tok?token=1',
+    'https://hub.example',
+  );
+  assert.match(reset.subject, /^Reset your Student Hub Egypt password$/);
+  assert.match(reset.html, /Choose a new password/);
+});
 test('activation accepts either provider key', () => {
   const base = {
     AUTH_EMAIL_ENABLED: 'true',

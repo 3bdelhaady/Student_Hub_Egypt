@@ -1,15 +1,21 @@
+import {
+  authEmailHtml,
+  authEmailSubject,
+  authEmailText,
+  type AuthEmailKind,
+} from './auth-email-html';
 import { reportFailure } from './diagnostics';
 
 export type AuthEmailProvider = 'brevo' | 'resend';
 
-export function authEmailContent(kind: 'verify' | 'reset', url: string, origin: string) {
+export function authEmailContent(kind: AuthEmailKind, url: string, origin: string) {
   const link = new URL(url);
   if (link.origin !== new URL(origin).origin || !link.pathname.startsWith('/api/auth/'))
     throw Error('Invalid authentication link');
-  const action = kind === 'verify' ? 'تأكيد بريدك الإلكتروني' : 'إعادة تعيين كلمة المرور';
   return {
-    subject: `مركز الطلاب: ${action}`,
-    text: `${action}\n\n${link.href}\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة. لا تشارك هذا الرابط مع أي شخص.`,
+    subject: authEmailSubject(kind),
+    text: authEmailText(kind, link.href),
+    html: authEmailHtml(kind, link.href),
   };
 }
 
@@ -57,7 +63,7 @@ export function authEmailRequest(
   provider: AuthEmailProvider,
   from: string,
   to: string,
-  content: { subject: string; text: string },
+  content: { subject: string; text: string; html: string },
   apiKey: string,
 ): AuthEmailRequest {
   if (provider === 'brevo')
@@ -73,12 +79,13 @@ export function authEmailRequest(
         to: [{ email: to }],
         subject: content.subject,
         textContent: content.text,
+        htmlContent: content.html,
       },
     };
   return {
     url: 'https://api.resend.com/emails',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: { from, to: [to], ...content },
+    body: { from, to: [to], subject: content.subject, text: content.text, html: content.html },
   };
 }
 
