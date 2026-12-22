@@ -1119,6 +1119,12 @@ label {
   color: var(--muted);
   font-weight: 400;
 }
+.input-locked {
+  background: var(--soft);
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
 .auth-switch {
   text-align: center;
   font-size: 12px;

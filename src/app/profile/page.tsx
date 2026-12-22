@@ -59,7 +59,7 @@ export default async function Profile({
         <Link href="/profile">العودة إلى الملف الشخصي</Link>
       </section>
     );
-  if (params.edit === 'details')
+  if (!staff && params.edit === 'details')
     return (
       <section className="profile-screen">
         <h1>بيانات التواصل والتقديم</h1>
@@ -96,11 +96,15 @@ export default async function Profile({
         </div>
       </div>
       <article className="portal-form-section">
-        <h2>{staff ? 'بيانات الحساب' : t('بيانات الطالب', 'Student details')}</h2>
+        <h2>{staff ? 'بيانات الحساب' : t('بياناتي', 'My details')}</h2>
         <dl>
           <div>
             <dt>{t('الاسم', 'Name')}</dt>
             <dd>{v.user.name}</dd>
+          </div>
+          <div>
+            <dt>{t('البريد الإلكتروني', 'Email')}</dt>
+            <dd dir="ltr">{v.user.email}</dd>
           </div>
           {academicProfile && (
             <div>
@@ -108,7 +112,23 @@ export default async function Profile({
               <dd>{facultyName}</dd>
             </div>
           )}
+          {p?.phone && (
+            <div>
+              <dt>{t('رقم الهاتف', 'Phone')}</dt>
+              <dd dir="ltr">{p.phone}</dd>
+            </div>
+          )}
+          {p?.level && (
+            <div>
+              <dt>{t('المستوى الدراسي', 'Level')}</dt>
+              <dd>{p.level}</dd>
+            </div>
+          )}
         </dl>
+        <p className="form-hint">
+          البريد الإلكتروني هو هوية حسابك ولا يمكن تغييره من هنا. لو كان مكتوبًا خطأ، تواصل مع شؤون
+          الطلاب في كليتك لتصحيحه.
+        </p>
       </article>
       {!staff && (
         <>
@@ -147,7 +167,7 @@ export default async function Profile({
           </article>
           <article className="portal-form-section">
             <h2>إعدادات الحساب</h2>
-            <p dir="ltr">{v.user.email}</p>
+            <p>عدّل اسمك ورقم هاتفك ومستواك الدراسي من هنا. البريد الإلكتروني يبقى كما سجّلت به.</p>
             {v.membership?.role === 'student' || !v.institutionAgent ? (
               <Link className="button secondary" href="/profile?edit=details">
                 تعديل بيانات التواصل والتقديم

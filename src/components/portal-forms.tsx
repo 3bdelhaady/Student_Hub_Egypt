@@ -108,11 +108,31 @@ export function StudentDetailsForm({
           </label>
           <label>
             البريد الإلكتروني
-            <input value={email} readOnly dir="ltr" />
+            <input
+              value={email}
+              readOnly
+              dir="ltr"
+              type="email"
+              autoComplete="email"
+              className="input-locked"
+              aria-describedby="profile-email-locked"
+            />
+            <span className="form-hint" id="profile-email-locked">
+              هوية الحساب، لا يمكن تغييره من هنا.
+            </span>
           </label>
           <label>
             رقم الهاتف
-            <input name="phone" defaultValue={phone} maxLength={24} autoComplete="tel" dir="ltr" />
+            <input
+              name="phone"
+              defaultValue={phone}
+              maxLength={24}
+              autoComplete="tel"
+              inputMode="tel"
+              dir="ltr"
+              placeholder="+20 10 1234 5678"
+            />
+            <span className="form-hint">أرقام فقط، مع رمز الدولة إن أردت.</span>
           </label>
           <label>
             كود الحساب
@@ -149,6 +169,8 @@ export function StudentDetailsForm({
         </div>
         <p className="form-hint">
           المستوى بيانات شخصية لا تمنح صلاحيات، تغيير الجامعة أو الكلية يحتاج مراجعة شؤون الطلاب.
+          البريد الإلكتروني هو هوية حسابك ولا يمكن تغييره من هذا النموذج؛ لو كان مكتوبًا خطأ تواصل مع
+          شؤون الطلاب لتصحيحه.
         </p>
       </div>
     </ActionForm>
