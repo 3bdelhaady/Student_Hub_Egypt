@@ -6,6 +6,7 @@ import { sendAuthEmail } from './auth-email';
 import { reportFailure } from './diagnostics';
 import { eq } from 'drizzle-orm';
 import { betterAuth } from 'better-auth';
+import { bearer } from 'better-auth/plugins';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
@@ -98,6 +99,7 @@ export const auth = betterAuth({
       },
     },
   },
+  plugins: [bearer()],
   emailAndPassword: {
     enabled: true,
     autoSignIn: !emailSecurity.enabled,
