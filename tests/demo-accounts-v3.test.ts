@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readProvisionConfig } from '../scripts/lib/demo-accounts-config';
+import { readProvisionConfig, DEMO_ACCOUNTS } from '../scripts/lib/demo-accounts-config';
 const base = {
   DEMO_MODE: 'true',
   DEMO_ACCOUNTS_ENABLED: 'true',
@@ -23,4 +23,10 @@ test('demo account provisioning refuses to run without a complete, explicit setu
       password: 'a'.repeat(24),
     },
   );
+});
+
+test('every demo address is stored the way the sign-in lookup compares it', () => {
+  assert.equal(DEMO_ACCOUNTS.length, 4);
+  for (const account of DEMO_ACCOUNTS)
+    assert.equal(account.email, account.email.toLowerCase(), account.email);
 });

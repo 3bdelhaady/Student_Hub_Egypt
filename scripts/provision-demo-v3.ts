@@ -1,26 +1,11 @@
-import { readProvisionConfig } from './lib/demo-accounts-config';
+import { DEMO_ACCOUNTS, readProvisionConfig } from './lib/demo-accounts-config';
 import { loadEnvConfig } from '@next/env';
 loadEnvConfig(process.cwd());
 
 // Creates the four demo accounts Mahmoud asked for, from one password he types himself.
 // It never deletes anything, never overwrites an existing account, and refuses to run
 // unless every variable is present. Run it once, then remove the variables from the host.
-const accounts = [
-  {
-    email: 'StudentAffairs@studenthub.test',
-    name: 'وكيل شؤون الطلاب',
-    role: 'student_affairs',
-    signupKind: 'student_affairs',
-  },
-  { email: 'student@studenthub.test', name: 'حساب الطالب', role: 'student', signupKind: 'student' },
-  { email: 'admin@studenthub.test', name: 'مسؤول المنصة', role: 'admin', signupKind: null },
-  {
-    email: 'SuperAgent@studenthub.test',
-    name: 'وكيل قطاع خاص - المتجر',
-    role: 'private_sector',
-    signupKind: 'private_sector',
-  },
-] as const;
+const accounts = DEMO_ACCOUNTS;
 
 async function main() {
   // Disabled is a normal state: the deploy chain runs this on every build and must not fail when
@@ -102,7 +87,9 @@ async function main() {
       await tx.insert(s.user).values({
         id,
         name: account.name,
-        email: account.email,
+        // Better Auth matches the sign-in address lowercased, so a stored address in any
+        // other case can never be found. Write the address the way sign-in looks it up.
+        email: account.email.toLowerCase(),
         emailVerified: true,
         ...(account.signupKind ? { signupKind: account.signupKind } : {}),
       });
