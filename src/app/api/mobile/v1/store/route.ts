@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNull, or } from 'drizzle-orm';
+import { and, asc, desc, eq, isNull, or, sql } from 'drizzle-orm';
 import { db } from '@/db';
 import { portalEntries } from '@/db/schema';
 import { membershipOf, mobileSession, unauthorized } from '../_shared';
@@ -6,60 +6,96 @@ import { membershipOf, mobileSession, unauthorized } from '../_shared';
 export const dynamic = 'force-dynamic';
 
 const commerceKinds = ['product', 'housing', 'restaurant', 'ticket'] as const;
-const labels: Record<string, string> = {
-  product: 'أدوات ومستلزمات',
-  housing: 'سكن طلابي',
-  restaurant: 'مطاعم وكافيهات',
-  ticket: 'تذاكر وفعاليات',
+
+const ticketTypes: Record<string, string> = {
+  concert: 'حفلة غنائية',
+  graduation: 'حفلة تخرج',
+  standup: 'حفلة ستاند أب كوميدي',
+  trip: 'رحلة',
 };
 
-/** Marketplace items the student is allowed to see. */
+const housingTypes: Record<string, string> = {
+  apartment: 'شقة',
+  room: 'غرفة',
+  bed: 'سرير',
+  studio: 'استوديو',
+  villa: 'فيلا',
+};
+
+/** Marketplace items for one section, with the filter values that section offers. */
 export async function GET(request: Request) {
   const session = await mobileSession(request);
   if (!session) return unauthorized();
   const url = new URL(request.url);
-  const kind = url.searchParams.get('kind');
-  const limit = Math.min(Number(url.searchParams.get('limit') ?? '30') || 30, 60);
+  const kindParam = url.searchParams.get('kind') ?? 'product';
+  const kind = (commerceKinds as readonly string[]).includes(kindParam) ? kindParam : 'product';
+  const q = (url.searchParams.get('q') ?? '').trim().slice(0, 80);
+  const category = (url.searchParams.get('category') ?? '').trim();
+  const ticketType = (url.searchParams.get('ticketType') ?? '').trim();
+  const housingType = (url.searchParams.get('housingType') ?? '').trim();
+  const sort = url.searchParams.get('sort') ?? 'newest';
+  const limit = Math.min(Number(url.searchParams.get('limit') ?? '40') || 40, 60);
   const membership = await membershipOf(session.userId);
-  const kinds = kind && (commerceKinds as readonly string[]).includes(kind) ? [kind] : [...commerceKinds];
+  const base = and(
+    eq(portalEntries.kind, kind),
+    eq(portalEntries.published, true),
+    eq(portalEntries.archived, false),
+    or(
+      isNull(portalEntries.targetUniversityId),
+      membership ? eq(portalEntries.targetUniversityId, membership.universityId) : undefined,
+    ),
+    or(
+      isNull(portalEntries.targetFacultyId),
+      membership?.facultyId ? eq(portalEntries.targetFacultyId, membership.facultyId) : undefined,
+    ),
+  );
   const rows = await db
-    .select({
-      id: portalEntries.id,
-      kind: portalEntries.kind,
-      title: portalEntries.title,
-      description: portalEntries.description,
-      priceMinor: portalEntries.priceMinor,
-      location: portalEntries.location,
-      imageUrl: portalEntries.imageUrl,
-      ticketType: portalEntries.ticketType,
-      createdAt: portalEntries.createdAt,
-    })
+    .select()
     .from(portalEntries)
     .where(
       and(
-        inArray(portalEntries.kind, kinds),
-        eq(portalEntries.published, true),
-        eq(portalEntries.archived, false),
-        process.env.VERCEL ? eq(portalEntries.demo, false) : undefined,
-        or(isNull(portalEntries.targetUniversityId), membership ? eq(portalEntries.targetUniversityId, membership.universityId) : undefined),
-        or(
-          isNull(portalEntries.targetFacultyId),
-          membership?.facultyId ? eq(portalEntries.targetFacultyId, membership.facultyId) : undefined,
-        ),
+        base,
+        q ? sql`(${portalEntries.title} ILIKE ${'%' + q + '%'} OR ${portalEntries.description} ILIKE ${'%' + q + '%'})` : undefined,
+        category ? eq(portalEntries.category, category) : undefined,
+        kind === 'ticket' && ticketType ? eq(portalEntries.ticketType, ticketType) : undefined,
+        kind === 'housing' && housingType
+          ? sql`${portalEntries.housingDetails}->>'type' = ${housingType}`
+          : undefined,
       ),
     )
-    .orderBy(desc(portalEntries.createdAt))
+    .orderBy(
+      sort === 'price-asc'
+        ? asc(portalEntries.priceMinor)
+        : sort === 'price-desc'
+          ? desc(portalEntries.priceMinor)
+          : desc(portalEntries.createdAt),
+    )
     .limit(limit);
+  const facets = await db
+    .select({ category: portalEntries.category })
+    .from(portalEntries)
+    .where(base)
+    .groupBy(portalEntries.category);
   return Response.json({
     items: rows.map((row) => ({
       id: row.id,
       kind: row.kind,
       title: row.title,
       subtitle: row.description.slice(0, 120),
+      description: row.description,
+      category: row.category,
       priceMinor: row.priceMinor,
       location: row.location,
       imageUrl: row.imageUrl,
-      badge: labels[row.kind] ?? '',
+      ticketType: row.ticketType,
+      capacity: row.capacity,
+      closesAt: row.closesAt ? row.closesAt.toISOString() : null,
+      startsAt: row.startsAt ? row.startsAt.toISOString() : null,
     })),
+    facets: {
+      categories: facets.map((row) => row.category).filter((value) => value.length > 0),
+      ticketTypes: kind === 'ticket' ? Object.entries(ticketTypes).map(([id, title]) => ({ id, title })) : [],
+      housingTypes: kind === 'housing' ? Object.entries(housingTypes).map(([id, title]) => ({ id, title })) : [],
+    },
   });
 }
