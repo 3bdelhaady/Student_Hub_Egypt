@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { db } from '@/db';
 import { courses, resourceProgress, resources } from '@/db/schema';
-import { membershipOf, mobileSession, unauthorized } from '../_shared';
+import { membershipOf, mobileSession, unauthorized } from '../../_shared';
 
 export const dynamic = 'force-dynamic';
 
