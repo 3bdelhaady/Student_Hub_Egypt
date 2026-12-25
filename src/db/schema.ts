@@ -21,3 +21,4 @@ export * from './schema/social';
 export * from './schema/team-settings';
 export * from './schema/team-members';
 export * from './schema/guest-messages';
+export * from './schema/newsletters';
