@@ -23,7 +23,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     .where(and(eq(portalRequests.id, id), eq(portalRequests.userId, session.userId)))
     .limit(1);
   if (!row) return Response.json({ message: 'الطلب غير موجود.' }, { status: 404 });
-  const details = row.orderDetails ?? {};
+  const details = row.orderDetails;
   return Response.json({
     order: {
       id: row.id,
@@ -32,8 +32,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       kind: row.kind,
       status: row.status,
       total:
-        (details.total ?? row.quantity * row.unitPriceMinor + (details.deposit ?? 0) + (details.serviceFee ?? 0)) ||
-        row.quantity * row.unitPriceMinor,
+        details.total ??
+        row.quantity * row.unitPriceMinor + (details.deposit ?? 0) + (details.serviceFee ?? 0),
       createdAt: row.createdAt,
       stage: stageOf[row.status] ?? 0,
       body: row.body,
