@@ -5,7 +5,14 @@ import { mobileSession, unauthorized } from '../../_shared';
 
 export const dynamic = 'force-dynamic';
 
-/** One order with the stage it has reached. */
+const stageOf: Record<string, number> = {
+  pending: 0,
+  reviewing: 1,
+  accepted: 1,
+  completed: 2,
+};
+
+/** One order or request with its progress. */
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const session = await mobileSession(request);
   if (!session) return unauthorized();
@@ -15,9 +22,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     .from(portalRequests)
     .where(and(eq(portalRequests.id, id), eq(portalRequests.userId, session.userId)))
     .limit(1);
-  if (!row) return Response.json({ message: 'هذا الطلب غير موجود.' }, { status: 404 });
-  const stage =
-    row.status === 'completed' ? 2 : row.status === 'cancelled' ? -1 : row.status === 'pending' ? 0 : 1;
+  if (!row) return Response.json({ message: 'الطلب غير موجود.' }, { status: 404 });
+  const details = row.orderDetails ?? {};
   return Response.json({
     order: {
       id: row.id,
@@ -25,15 +31,14 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       title: row.subject,
       kind: row.kind,
       status: row.status,
-      stage,
-      quantity: row.quantity,
-      unitPriceMinor: row.unitPriceMinor,
-      createdAt: row.createdAt.toISOString(),
-      updatedAt: row.updatedAt.toISOString(),
+      total:
+        (details.total ?? row.quantity * row.unitPriceMinor + (details.deposit ?? 0) + (details.serviceFee ?? 0)) ||
+        row.quantity * row.unitPriceMinor,
+      createdAt: row.createdAt,
+      stage: stageOf[row.status] ?? 0,
       body: row.body,
-      total: (row.orderDetails?.total ?? row.unitPriceMinor * row.quantity) as number,
-      items: row.orderDetails?.items ?? [],
-      ticketTier: row.orderDetails?.ticketTier ?? null,
+      items: details.items ?? [],
+      ticketTier: details.ticketTier ?? null,
     },
   });
 }

@@ -1,131 +1,177 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { db } from '@/db';
 import { portalEntries, portalNotifications, portalRequests } from '@/db/schema';
-import { restaurantDetails } from '@/modules/portal/restaurants';
+import { canStudentReadEntry } from '@/modules/portal/policy';
+import { activeStudentEntryScope } from '@/modules/portal/queries';
+import { priceCart, restaurantDetails } from '@/modules/portal/restaurants';
+import { priceTicket } from '@/modules/portal/tickets';
 import { housingDetails } from '@/modules/portal/housing';
-import { ticketTiers } from '@/modules/portal/tickets';
-import { mobileSession, unauthorized } from '../_shared';
+import { membershipOf, mobileSession, unauthorized } from '../_shared';
 
 export const dynamic = 'force-dynamic';
 
-const commerceKinds = ['product', 'housing', 'restaurant', 'ticket'];
+const labels: Record<string, string> = {
+  product: 'أدوات ومستلزمات',
+  housing: 'سكن طلابي',
+  restaurant: 'مطاعم وكافيهات',
+  ticket: 'تذاكر وفعاليات',
+  service: 'خدمة',
+  support: 'بطاقة تواصل',
+};
 
-/** My orders. */
+function summaryOf(row: {
+  id: string;
+  reference: string;
+  subject: string;
+  kind: string;
+  status: string;
+  quantity: number;
+  unitPriceMinor: number;
+  createdAt: Date;
+}) {
+  return {
+    id: row.id,
+    reference: row.reference,
+    title: row.subject,
+    kind: row.kind,
+    kindLabel: labels[row.kind] ?? '',
+    status: row.status,
+    total: row.quantity * row.unitPriceMinor,
+    createdAt: row.createdAt,
+  };
+}
+
+/** Everything the student already ordered or asked for, newest first. */
 export async function GET(request: Request) {
   const session = await mobileSession(request);
   if (!session) return unauthorized();
   const rows = await db
-    .select()
+    .select({
+      id: portalRequests.id,
+      reference: portalRequests.reference,
+      subject: portalRequests.subject,
+      kind: portalRequests.kind,
+      status: portalRequests.status,
+      quantity: portalRequests.quantity,
+      unitPriceMinor: portalRequests.unitPriceMinor,
+      createdAt: portalRequests.createdAt,
+    })
     .from(portalRequests)
     .where(eq(portalRequests.userId, session.userId))
     .orderBy(desc(portalRequests.createdAt))
-    .limit(40);
-  return Response.json({
-    orders: rows.map((row) => ({
-      id: row.id,
-      reference: row.reference,
-      title: row.subject,
-      kind: row.kind,
-      status: row.status,
-      total: (row.orderDetails?.total ?? row.unitPriceMinor * row.quantity) as number,
-      createdAt: row.createdAt.toISOString(),
-    })),
-  });
+    .limit(50);
+  return Response.json({ orders: rows.map(summaryOf) });
 }
 
-/** Places a cash order for one marketplace item, the same way the site checkout does. */
+type CartRow = { id?: string; quantity?: number };
+
+/** Places a marketplace order the same way the site's checkout does. */
 export async function POST(request: Request) {
   const session = await mobileSession(request);
   if (!session) return unauthorized();
+  const membership = await membershipOf(session.userId);
+  if (!membership || membership.role !== 'student' || membership.status !== 'active')
+    return Response.json({ message: 'العضوية الجامعية غير مفعّلة.' }, { status: 403 });
   let body: {
     entryId?: string;
     quantity?: number;
-    ticketTierId?: string;
-    cart?: { id: string; quantity: number }[];
+    cart?: CartRow[];
     note?: string;
+    ticketTierId?: string;
+    purpose?: string;
   };
   try {
     body = (await request.json()) as typeof body;
   } catch {
-    return Response.json({ message: 'بيانات غير صحيحة.' }, { status: 400 });
+    return Response.json({ message: 'تعذر قراءة الطلب.' }, { status: 400 });
   }
   const entryId = (body.entryId ?? '').trim();
-  const quantity = Math.max(1, Math.min(Number(body.quantity ?? 1) || 1, 20));
-  if (!entryId) return Response.json({ message: 'العنصر غير محدد.' }, { status: 400 });
-  const [entry] = await db
-    .select()
-    .from(portalEntries)
-    .where(and(eq(portalEntries.id, entryId), eq(portalEntries.published, true)))
-    .limit(1);
-  if (!entry || !commerceKinds.includes(entry.kind))
-    return Response.json({ message: 'هذا العنصر غير متاح للطلب.' }, { status: 404 });
-  if (entry.capacity === 0)
-    return Response.json({ message: 'التقديم مغلق على هذا العنصر.' }, { status: 409 });
-  const restaurant = restaurantDetails(entry.restaurantDetails);
+  if (!entryId) return Response.json({ message: 'اختر الخدمة أولًا.' }, { status: 400 });
+  const [entry] = await db.select().from(portalEntries).where(eq(portalEntries.id, entryId)).limit(1);
+  if (
+    !entry ||
+    !['product', 'housing', 'restaurant', 'ticket'].includes(entry.kind) ||
+    !canStudentReadEntry(
+      membership,
+      entry,
+      await activeStudentEntryScope(entry, membership),
+    ) ||
+    entry.capacity === 0 ||
+    (entry.closesAt && entry.closesAt <= new Date())
+  )
+    return Response.json({ message: 'الخدمة غير متاحة حاليًا.' }, { status: 400 });
+  const [recent] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(portalRequests)
+    .where(
+      and(
+        eq(portalRequests.userId, session.userId),
+        sql`${portalRequests.createdAt} > now() - interval '10 minutes'`,
+      ),
+    );
+  if (Number(recent?.count ?? 0) >= 10)
+    return Response.json(
+      { message: 'أرسلت طلبات كثيرة في وقت قصير، حاول بعد قليل.' },
+      { status: 429 },
+    );
+  const inspection = body.purpose === 'inspection' && entry.kind === 'housing';
+  const quantity = ['housing', 'restaurant'].includes(entry.kind)
+    ? 1
+    : Math.min(Math.max(Number(body.quantity) || 1, 1), 99);
+  if (entry.capacity !== null && entry.capacity < quantity)
+    return Response.json({ message: 'الكمية أكبر من المتاح.' }, { status: 400 });
+  let items: { id: string; title: string; quantity: number; unitPriceMinor: number }[] = [];
+  let tier: { id: string; title: string; description: string; priceMinor: number } | undefined;
+  try {
+    if (entry.kind === 'restaurant')
+      items = priceCart(restaurantDetails(entry.restaurantDetails).menu, body.cart ?? []);
+    if (entry.kind === 'ticket')
+      tier = priceTicket(entry.ticketTiers, entry.priceMinor, body.ticketTierId ?? 'standard');
+  } catch {
+    return Response.json({ message: 'راجع اختيارك، الصنف غير متاح.' }, { status: 400 });
+  }
   const housing = housingDetails(entry.housingDetails);
-  const cart = Array.isArray(body.cart) ? body.cart : [];
-  const items =
-    entry.kind === 'restaurant'
-      ? cart
-          .map((line) => {
-            const menuItem = restaurant.menu.find((m) => m.id === line.id);
-            if (!menuItem) return null;
-            const count = Math.max(1, Math.min(Number(line.quantity) || 1, 20));
-            return {
-              id: menuItem.id,
-              title: menuItem.title,
-              quantity: count,
-              unitPriceMinor: menuItem.priceMinor,
-            };
-          })
-          .filter((line): line is { id: string; title: string; quantity: number; unitPriceMinor: number } => line !== null)
-      : [];
-  const menuTotal = items.reduce((sum, line) => sum + line.quantity * line.unitPriceMinor, 0);
-  const tier =
-    entry.kind === 'ticket'
-      ? ticketTiers(entry.ticketTiers, entry.priceMinor).find(
-          (t) => t.id === (body.ticketTierId ?? 'standard'),
-        ) ?? ticketTiers(entry.ticketTiers, entry.priceMinor)[0]
-      : undefined;
-  const deposit = entry.kind === 'housing' ? Math.round(housing.deposit * 100) : 0;
-  const serviceFee = entry.kind === 'housing' ? Math.round(housing.serviceFee * 100) : 0;
-  const unitPrice = tier ? tier.priceMinor : items.length ? menuTotal : entry.priceMinor;
-  const reference = 'SH-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
+  const deposit = entry.kind === 'housing' && !inspection ? Math.round(housing.deposit * 100) : 0;
+  const serviceFee =
+    entry.kind === 'housing' && !inspection ? Math.round(housing.serviceFee * 100) : 0;
+  const menuTotal = items.reduce((sum, item) => sum + item.quantity * item.unitPriceMinor, 0);
+  const unitPrice = inspection
+    ? 0
+    : tier
+      ? tier.priceMinor
+      : items.length
+        ? menuTotal
+        : entry.priceMinor;
+  const note = (body.note ?? '').trim().slice(0, 600);
   const id = crypto.randomUUID();
-  const note = (body.note ?? '').trim().slice(0, 400);
+  const reference = 'SH-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
+  const total = unitPrice * quantity + deposit + serviceFee;
   await db.transaction(async (tx) => {
     await tx.insert(portalRequests).values({
       id,
       userId: session.userId,
       entryId: entry.id,
       kind: entry.kind,
-      subject: entry.title,
+      subject: (inspection ? 'طلب معاينة: ' : '') + entry.title.slice(0, 140),
       body:
-        (note ? note + '\n\n' : '') +
         (tier ? 'نوع التذكرة: ' + tier.title + '\n' + tier.description + '\n' : '') +
-        'طريقة الدفع: كاش، بانتظار تأكيد الناشر، لم يُحصّل مبلغ عبر التطبيق.',
+        (note ? 'ملاحظات: ' + note + '\n' : '') +
+        (inspection
+          ? 'طلب معاينة السكن، بانتظار تأكيد الناشر.'
+          : 'الدفع كاش عند الاستلام، بانتظار تأكيد الناشر، لم يُحصّل أي مبلغ في التطبيق.'),
       quantity,
       unitPriceMinor: unitPrice,
       reference,
       recipientId: entry.authorId,
-      paymentMethod: 'cash',
-      paymentStatus: 'unpaid',
-      purpose: 'purchase',
+      paymentMethod: inspection ? '' : 'cash',
+      paymentStatus: inspection ? '' : 'unpaid',
+      purpose: inspection ? 'inspection' : 'purchase',
       orderDetails: {
         deposit,
         serviceFee,
-        total: unitPrice * quantity + deposit + serviceFee,
-        items,
-        ...(tier
-          ? {
-              ticketTier: {
-                id: tier.id,
-                title: tier.title,
-                description: tier.description,
-                unitPriceMinor: tier.priceMinor,
-              },
-            }
-          : {}),
+        total,
+        ...(tier ? { ticketTier: tier } : {}),
+        ...(items.length ? { items } : {}),
       },
     });
     await tx.insert(portalNotifications).values({
@@ -137,6 +183,14 @@ export async function POST(request: Request) {
     });
   });
   return Response.json({
-    order: { id, reference, total: unitPrice * quantity + deposit + serviceFee },
+    order: {
+      id,
+      reference,
+      title: entry.title,
+      kind: entry.kind,
+      status: 'pending',
+      total,
+      createdAt: new Date(),
+    },
   });
 }
