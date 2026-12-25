@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="112" fill="#ffffff"/><g transform="translate(256,256) scale(1.0) translate(-256,-256)"><circle cx="198" cy="256" r="108" fill="#006c80"/><circle cx="314" cy="256" r="108" fill="#58caa4"/><clipPath id="a"><circle cx="198" cy="256" r="108"/></clipPath><g clip-path="url(#a)"><circle cx="314" cy="256" r="108" fill="#0b2b33"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="tile">
+      <rect x="0" y="0" width="1024" height="1024" rx="224"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="0" y="0" width="1024" height="1024" fill="#006C80"/>
+    <path d="M0 1024 L1024 1024 L1024 0 Z" fill="#58CAA4"/>
+    <rect x="240" y="190" width="544" height="610" rx="190" fill="#FFFFFF"/>
+    <rect x="300" y="336" width="424" height="370" rx="130" fill="#0D2530"/>
+    <rect x="486" y="240" width="52" height="26" rx="13" fill="#58CAA4"/>
+    <circle cx="412" cy="521" r="54" fill="#FFB020"/>
+    <circle cx="612" cy="521" r="54" fill="#FFB020"/>
+  </g>
+</svg>
