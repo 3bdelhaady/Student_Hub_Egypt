@@ -170,7 +170,16 @@ export async function POST(request: Request) {
         deposit,
         serviceFee,
         total,
-        ...(tier ? { ticketTier: tier } : {}),
+        ...(tier
+          ? {
+              ticketTier: {
+                id: tier.id,
+                title: tier.title,
+                description: tier.description,
+                unitPriceMinor: tier.priceMinor,
+              },
+            }
+          : {}),
         ...(items.length ? { items } : {}),
       },
     });
