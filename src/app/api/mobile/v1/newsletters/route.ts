@@ -1,9 +1,81 @@
 import { and, desc, eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { newsletterSubscriptions, posts, universities } from '@/db/schema';
+import {
+  faculties,
+  institutions,
+  institutionContent,
+  newsletterSubscriptions,
+  posts,
+  studentOrganizations,
+  universities,
+} from '@/db/schema';
 import { membershipOf, mobileSession, unauthorized } from '../_shared';
 
 export const dynamic = 'force-dynamic';
+
+
+type EntityType = 'university' | 'faculty' | 'department' | 'organization' | 'institution';
+type Entity = { type: EntityType; id: string; name: string };
+
+/** The entities a student can follow. */
+async function entitiesFor(userId: string): Promise<Entity[]> {
+  const list: Entity[] = [];
+  const membership = await membershipOf(userId);
+  if (!membership) return list;
+  const [university] = await db
+    .select({ id: universities.id, name: universities.name })
+    .from(universities)
+    .where(eq(universities.id, membership.universityId))
+    .limit(1);
+  if (university) list.push({ type: 'university', id: university.id, name: university.name });
+  if (membership.facultyId) {
+    const [faculty] = await db
+      .select({ id: faculties.id, name: faculties.name })
+      .from(faculties)
+      .where(eq(faculties.id, membership.facultyId))
+      .limit(1);
+    if (faculty) list.push({ type: 'faculty', id: faculty.id, name: faculty.name });
+  }
+  const [institution] = await db
+    .select({ id: institutions.id })
+    .from(institutions)
+    .where(
+      and(eq(institutions.universityId, membership.universityId), eq(institutions.active, true)),
+    )
+    .limit(1);
+  if (institution) list.push({ type: 'department', id: 'student_affairs', name: 'شؤون الطلاب' });
+  const organizations = await db
+    .select()
+    .from(studentOrganizations)
+    .where(
+      and(
+        eq(studentOrganizations.universityId, membership.universityId),
+        eq(studentOrganizations.active, true),
+      ),
+    );
+  for (const organization of organizations) {
+    const union = organization.kind === 'student_union';
+    if (!union && organization.kind !== 'student_activity') continue;
+    if (union && organization.facultyId !== membership.facultyId) continue;
+    list.push({
+      type: 'organization',
+      id: organization.id,
+      name: (union ? 'اتحاد الطلاب · ' : 'نشاط طلابي · ') + organization.name,
+    });
+  }
+  const publishers = await db
+    .select({ id: institutions.id, name: institutions.name })
+    .from(institutions)
+    .innerJoin(institutionContent, eq(institutionContent.institutionId, institutions.id))
+    .where(and(eq(institutionContent.published, true), eq(institutions.active, true)));
+  const seen = new Set<string>();
+  for (const publisher of publishers) {
+    if (seen.has(publisher.id)) continue;
+    seen.add(publisher.id);
+    list.push({ type: 'institution', id: publisher.id, name: publisher.name });
+  }
+  return list;
+}
 
 /** The student's newsletters: the university's published posts. */
 export async function GET(request: Request) {
@@ -46,7 +118,7 @@ export async function GET(request: Request) {
     .where(eq(newsletterSubscriptions.userId, session.userId));
   return Response.json({
     newsletters,
-    entities: university ? [{ type: 'university', id: university.id, name: university.name }] : [],
+    entities: await entitiesFor(session.userId),
     subscriptions,
   });
 }
