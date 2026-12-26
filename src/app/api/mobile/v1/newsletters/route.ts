@@ -1,4 +1,4 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull, or } from 'drizzle-orm';
 import { db } from '@/db';
 import {
   faculties,
@@ -95,20 +95,88 @@ export async function GET(request: Request) {
         .where(eq(universities.id, membership.universityId))
         .limit(1)
     : [];
-  const newsletters = rows
-    .filter((row) => !membership || row.universityId === membership.universityId)
-    .map((row) => ({
-      id: row.id,
-      title: row.title,
-      excerpt: row.excerpt,
-      body: row.body,
-      kind: row.kind,
-      category: row.category,
-      createdAt: row.createdAt,
-      entityType: 'university',
-      entityId: row.universityId,
-      entityName: university?.name ?? '',
-    }));
+  const noticesItems: {
+    id: string;
+    title: string;
+    excerpt: string;
+    body: string;
+    kind: string;
+    category: string;
+    createdAt: Date;
+    entityType: string;
+    entityId: string;
+    entityName: string;
+  }[] = [];
+
+  if (membership && membership.status === 'active') {
+    const notices = await db
+      .select({ post: institutionContent, institution: institutions.name })
+      .from(institutionContent)
+      .innerJoin(institutions, eq(institutionContent.institutionId, institutions.id))
+      .where(
+        and(
+          eq(institutionContent.published, true),
+          eq(institutions.active, true),
+          or(
+            eq(institutionContent.department, 'private_sector'),
+            and(
+              eq(institutionContent.universityId, membership.universityId),
+              membership.facultyId
+                ? or(
+                    eq(institutionContent.facultyId, membership.facultyId),
+                    isNull(institutionContent.facultyId),
+                  )
+                : isNull(institutionContent.facultyId),
+            ),
+          ),
+        ),
+      )
+      .orderBy(desc(institutionContent.createdAt))
+      .limit(60);
+    for (const row of notices) {
+      let type = 'institution';
+      let entityId = row.post.institutionId;
+      if (row.post.organizationId) {
+        type = 'organization';
+        entityId = row.post.organizationId;
+      } else if (row.post.department === 'student_affairs') {
+        type = 'department';
+        entityId = 'student_affairs';
+      } else if (row.post.facultyId) {
+        type = 'faculty';
+        entityId = row.post.facultyId;
+      }
+      noticesItems.push({
+        id: row.post.id,
+        title: row.post.title,
+        excerpt: row.post.body.slice(0, 160),
+        body: row.post.body,
+        kind: 'news',
+        category: row.post.department === 'private_sector' ? 'مؤسسة' : '',
+        createdAt: row.post.createdAt,
+        entityType: type,
+        entityId,
+        entityName: row.institution,
+      });
+    }
+  }
+  const newsletters = [
+    ...rows
+      .filter((row) => !membership || row.universityId === membership.universityId)
+      .map((row) => ({
+        id: row.id,
+        title: row.title,
+        excerpt: row.excerpt,
+        body: row.body,
+        kind: row.kind,
+        category: row.category,
+        createdAt: row.createdAt,
+        entityType: 'university',
+        entityId: row.universityId,
+        entityName: university?.name ?? '',
+      })),
+    ...noticesItems,
+  ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   const subscriptions = await db
     .select({
       entityType: newsletterSubscriptions.entityType,
