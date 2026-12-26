@@ -201,22 +201,25 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ message: 'تعذر قراءة الطلب.' }, { status: 400 });
   }
-  const entityId = String(payload.entityId ?? '');
-  const entityType = String(payload.entityType ?? '');
-  if (!entityId || !entityType) return Response.json({ message: 'الجهة غير متاحة.' }, { status: 400 });
+  const wantedId = String(payload.entityId ?? '');
+  const wantedType = String(payload.entityType ?? '');
+  const entity = (await entitiesFor(session.userId)).find(
+    (candidate) => candidate.id === wantedId && candidate.type === wantedType,
+  );
+  if (!entity) return Response.json({ message: 'الجهة غير متاحة.' }, { status: 400 });
   if (payload.subscribed === false)
     await db
       .delete(newsletterSubscriptions)
       .where(
         and(
           eq(newsletterSubscriptions.userId, session.userId),
-          eq(newsletterSubscriptions.entityId, entityId),
+          eq(newsletterSubscriptions.entityId, entity.id),
         ),
       );
   else
     await db
       .insert(newsletterSubscriptions)
-      .values({ userId: session.userId, entityType: 'organization', entityId })
+      .values({ userId: session.userId, entityType: entity.type, entityId: entity.id })
       .onConflictDoNothing();
   const subscriptions = await db
     .select({
